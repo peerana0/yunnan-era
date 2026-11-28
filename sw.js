@@ -1,5 +1,5 @@
 // Yunnan Era offline cache. VERSION is rewritten by /Users/roin/Trip/sync.py on every update.
-const VERSION = '1fdd5e3c3d36';
+const VERSION = '64f862507c23';
 const CACHE = 'yunnan-era-' + VERSION;
 const FILES = ['./', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
@@ -35,15 +35,18 @@ self.addEventListener('fetch', (e) => {
 async function pageFromNetworkOrCache(e) {
   const cache = await caches.open(CACHE);
   const saved = () => cache.match('./').then((r) => r || caches.match('./', { ignoreSearch: true }));
+  // Keep downloading even if it is slower than 3 s, so the next open gets the new copy.
+  const fresh = fetch('./', { cache: 'no-cache' }).then((r) => {
+    if (r && r.ok && !r.redirected) return cache.put('./', r.clone()).then(() => r);
+    return r;
+  });
+  e.waitUntil(fresh.catch(() => {}));
   try {
     const net = await Promise.race([
-      fetch('./', { cache: 'no-cache' }),
+      fresh,
       new Promise((_, no) => setTimeout(() => no(new Error('slow')), 3000)),
     ]);
-    if (net && net.ok && !net.redirected) {
-      e.waitUntil(cache.put('./', net.clone()));
-      return net;
-    }
+    if (net && net.ok && !net.redirected) return net;
   } catch (err) { /* offline or slow: fall through */ }
   const r = await saved();
   return r || new Response('<h1>ยังไม่ได้โหลดเก็บไว้ เปิดตอนมีเน็ตก่อน 1 ครั้งนะ</h1>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });

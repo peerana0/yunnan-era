@@ -1,5 +1,5 @@
 // Yunnan Era offline cache. VERSION is rewritten by /Users/roin/Trip/sync.py on every update.
-const VERSION = 'c517ff15a6de';
+const VERSION = '70112b43eaa1';
 const CACHE = 'yunnan-era-' + VERSION;
 const FILES = ['./', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 

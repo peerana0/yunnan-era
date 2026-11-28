@@ -407,6 +407,19 @@ html[data-who="partner"] .pol small:not(.pp){display:none}
 .whom-nick{display:block;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--muted);text-align:left}
 .whom-nick input{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
 
+/* ---------- DIDI CARDS ---------- */
+.didi{margin-top:12px;padding:10px 12px;border:2.5px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--orange) 22%,var(--paper))}
+.didi h4{margin:0 0 6px;font-size:14.5px}
+.dd-row{display:flex;gap:8px;align-items:flex-start;margin:5px 0}
+.dd-row > span{flex:none;width:64px;font-size:12px;font-weight:800;color:var(--muted);padding-top:5px}
+.dd-say{flex:1;display:flex;gap:6px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:4px 4px 4px 9px}
+.dd-say .zh{flex:1;font-size:15px;font-weight:700;line-height:1.35;-webkit-user-select:all;user-select:all}
+.copy{display:none;flex:none;font:inherit;font-size:12px;font-weight:800;color:#1d1a2f;background:var(--sun);border:2px solid var(--line);border-radius:999px;padding:3px 9px;cursor:pointer}
+.js .copy{display:inline-block}
+.copy.ok{background:var(--lime)}
+.dd-meta{margin:6px 0 2px;font-size:13px;font-weight:700}
+.dd-tip{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+
 /* ---------- PAGES + TAB BAR (only when JS runs; the Files app shows everything in one long page) ---------- */
 .tabbar,.back,.filters,.toast{display:none}
 html.js{scroll-behavior:auto}
@@ -613,11 +626,11 @@ html.js{scroll-behavior:auto}
     <li class="stop" data-stop="1" style="--c:var(--mint);--i:2"><span class="node" aria-hidden="true">🌸</span><a class="st" href="#d1">
       <span class="st-top"><span class="st-date">D1–D2 · 4–5 ธ.ค.</span><span class="st-pin">📍 อยู่ตรงนี้</span></span>
       <b class="fun">คุนหมิง <span class="zh">昆明</span></b><small>⛰️ 1,890 m · 🛏️ 2 คืน Gefei VX ใกล้สถานีรถไฟ · ป่าหิน นกนางนวล ตลาดดอกไม้</small><span class="st-wx" data-wxc="kmg" data-wxd="2026-12-05"></span></a></li>
-    <li class="leg" data-leg="1" style="--i:3"><span class="car">🚄</span><span class="leg-txt">รถไฟ ~4.5–5.5 ชม. · ความสูงพุ่ง +1,400 m</span><span class="leg-now">วันย้ายเมือง</span></li>
+    <li class="leg" data-leg="1" style="--i:3"><span class="car">🚄</span><span class="leg-txt">C118 09:08 → 14:25 · ความสูงพุ่ง +1,400 m</span><span class="leg-now">วันย้ายเมือง</span></li>
     <li class="stop" data-stop="2" style="--c:var(--lav);--i:4"><span class="node" aria-hidden="true">🛕</span><a class="st" href="#d3">
       <span class="st-top"><span class="st-date">D3 · 6 ธ.ค.</span><span class="st-pin">📍 อยู่ตรงนี้</span></span>
       <b class="fun">แชงกรีล่า <span class="zh">香格里拉</span></b><small>⛰️ 3,300 m · ⛺ 1 คืน เต็นท์ริมทะเลสาบนาพา · โปตาลาน้อย กงล้อยักษ์</small><span class="st-wx" data-wxc="sgl" data-wxd="2026-12-06"></span></a></li>
-    <li class="leg" data-leg="2" style="--i:5"><span class="car">🚄</span><span class="leg-txt">รถไฟ ~1.5 ชม.</span><span class="leg-now">วันย้ายเมือง</span></li>
+    <li class="leg" data-leg="2" style="--i:5"><span class="car">🚄</span><span class="leg-txt">รถไฟ 12:00 → 13:40</span><span class="leg-now">วันย้ายเมือง</span></li>
     <li class="stop" data-stop="3" style="--c:var(--orange);--i:6"><span class="node" aria-hidden="true">🏮</span><a class="st" href="#d4">
       <span class="st-top"><span class="st-date">D4 · 7 ธ.ค.</span><span class="st-pin">📍 อยู่ตรงนี้</span></span>
       <b class="fun">ลี่เจียง <span class="zh">丽江</span></b><small>⛰️ 2,400 m · 🛏️ 2 คืน 风居住的街道 · เมืองเก่าโคมแดง</small><span class="st-wx" data-wxc="lj" data-wxd="2026-12-07"></span></a></li>
@@ -625,7 +638,7 @@ html.js{scroll-behavior:auto}
     <li class="stop" data-stop="4" style="--c:var(--sky);--i:8"><span class="node" aria-hidden="true">🐉</span><a class="st" href="#d5">
       <span class="st-top"><span class="st-date">D5 · 8 ธ.ค.</span><span class="st-pin">📍 อยู่ตรงนี้</span></span>
       <b class="fun">เขาหิมะมังกรหยก <span class="zh">玉龙雪山</span></b><small>⛰️ 4,680 m · 🎟️ กระเช้า + โชว์จองแล้ว · เย็นกลับไปนอนลี่เจียง</small><span class="st-wx" data-wxc="yl" data-wxd="2026-12-08"></span></a></li>
-    <li class="leg" data-leg="4" style="--i:9"><span class="car">🚄</span><span class="leg-txt">ลี่เจียง → คุนหมิง ~3–3.5 ชม.</span><span class="leg-now">วันย้ายเมือง</span></li>
+    <li class="leg" data-leg="4" style="--i:9"><span class="car">🚄</span><span class="leg-txt">C456 13:01 → 17:01 ชั้นหนึ่ง</span><span class="leg-now">วันย้ายเมือง</span></li>
     <li class="stop" data-stop="5" style="--c:var(--mint);--i:10"><span class="node" aria-hidden="true">🍄</span><a class="st" href="#d6">
       <span class="st-top"><span class="st-date">D6 · 9 ธ.ค.</span><span class="st-pin">📍 อยู่ตรงนี้</span></span>
       <b class="fun">คุนหมิง อีกรอบ <span class="zh">昆明</span></b><small>⛰️ 1,890 m · 🛏️ 1 คืน · ช้อปของฝาก หม้อไฟเห็ด</small><span class="st-wx" data-wxc="kmg" data-wxd="2026-12-09"></span></a></li>
@@ -651,8 +664,8 @@ html.js{scroll-behavior:auto}
     <h3 class="fun">Mission list ✅</h3>
     <div class="mission"><div class="ico">🐉</div><div><b>ตั๋วเขาหิมะมังกรหยก <span class="pill ok">จองแล้วครบ 2 คน ✓</span></b>
       <p>จองผ่าน Trip.com แล้วทั้ง ROIN และแฟน: กระเช้า Glacier Park + รถในอุทยาน (ไป-กลับ) + โชว์ Impression Lijiang วันที่ 8 ธ.ค. 🎉 ตั๋วระบุชื่อ วันนั้นต่างคนต่างพกพาสปอร์ตตัวจริงของตัวเองไป เปิดเวาเชอร์เช็กอีกทีว่ามีรอบเวลาขึ้นกระเช้า และรวมค่าเข้าอุทยาน (门票) หรือยัง</p></div></div>
-    <div class="mission"><div class="ico">🚄</div><div><b>จองรถไฟ 3 ขบวน</b>
-      <p>คุนหมิง → แชงกรีล่า (6 ธ.ค.) · แชงกรีล่า → ลี่เจียง (7 ธ.ค.) · ลี่เจียง → คุนหมิง (9 ธ.ค.) จองบน Trip.com หรือแอป 12306 ใช้พาสปอร์ตจอง และใช้เล่มเดิมสแกนเข้าสถานี 💺 จองที่นั่ง D+F ฝั่งที่มี 2 ที่ ได้นั่งติดกัน และ F ติดหน้าต่าง รีวิวคนจีนบอกว่าเห็นวิวทะเลสาบเอ๋อไห่ เขาชางซาน และเขาหิมะมังกรหยกช่วงใกล้ลี่เจียง</p></div></div>
+    <div class="mission"><div class="ico">🚄</div><div><b>รถไฟ 3 ขบวน <span class="pill ok">จองแล้ว ✓</span></b>
+      <p>6 ธ.ค. C118 09:08 · 7 ธ.ค. 12:00 · 9 ธ.ค. C456 13:01 (ขบวน 9 ธ.ค. เช็กใน Trip.com ว่าออกตั๋วแล้วหลัง 28 พ.ย. 15:46 น.) เข้าสถานีด้วยพาสปอร์ตเล่มที่ใช้จอง มีการ์ดเรียก Didi ไปสถานีในแผนแต่ละวัน</p></div></div>
     <div class="mission"><div class="ico">💳</div><div><b>ตั้งค่า Alipay ให้เสร็จ</b>
       <p>ผูกบัตร Visa หรือ Master ของไทย ยืนยันตัวตนด้วยพาสปอร์ต แล้วลองจ่ายเงินดูสักรอบ ที่จีนแทบทุกร้านรับแต่สแกนจ่าย</p></div></div>
     <div class="mission"><div class="ico">📶</div><div><b>eSIM หรือโรมมิ่ง</b>
@@ -713,6 +726,15 @@ html.js{scroll-behavior:auto}
         <li><span class="when">~20:30</span><b>เช็กอินและเปิดระบบ</b><p>ลองสแกนจ่ายค่าน้ำสักขวดด้วย Alipay เพื่อเช็กว่าใช้ได้จริง</p></li>
         <li><span class="when">ค่ำ</span><b>มื้อดึกใกล้ที่พัก หรือถนนหนานเฉียง</b><span class="zh">南强街</span><p>ถนนคนเดินมีของกินเพียบ ถ้าเหนื่อยกินใกล้ที่พักแล้วนอนเลย พรุ่งนี้มีป่าหินรออยู่</p></li>
       </ol>
+      <div class="didi">
+        <h4>🚕 ลงเครื่องแล้วเรียก Didi</h4>
+        <div class="dd-row"><span>จาก</span><div class="dd-say"><span class="zh" id="cp14">昆明长水国际机场</span><button type="button" class="copy" data-copy="cp14">คัดลอก</button></div></div>
+        <div class="dd-row"><span>ไป</span><div class="dd-say"><span class="zh" id="cp15">格菲酒店(昆明火车站北广场店)</span><button type="button" class="copy" data-copy="cp15">คัดลอก</button></div></div>
+        <p class="dd-meta">⏰ ออกจากสนามบินราว 19:30 · 🕒 ~40–50 นาที · 💴 ~¥80–110 (หรือรถไฟใต้ดินสาย 6 ถูกกว่า)</p>
+        <div class="dd-row"><span>บอกคนขับ</span><div class="dd-say"><span class="zh" id="cp16">师傅您好，我们去这个酒店，在昆明火车站北广场，有两个行李箱，谢谢！</span><button type="button" class="copy" data-copy="cp16">คัดลอก</button></div></div>
+        <div class="maplinks"><a class="amap" href="iosamap://poi?sourceApplication=yunnan-era&amp;name=%E6%A0%BC%E8%8F%B2%E9%85%92%E5%BA%97%28%E6%98%86%E6%98%8E%E7%81%AB%E8%BD%A6%E7%AB%99%E5%8C%97%E5%B9%BF%E5%9C%BA%E5%BA%97%29&amp;dev=0">🧭 เปิดปลายทางใน Amap</a></div>
+      </div>
+      <p class="dd-tip">วิธีเรียก: เปิดแอป Didi (หรือ Alipay › 滴滴出行) กดคัดลอกชื่อปลายทางไปวางในช่อง “你要去哪儿” เลือกรถ 快车 แล้วโชว์ข้อความให้คนขับ ราคาเป็นค่าประมาณ ดูราคาจริงในแอปตอนเรียก</p>
       <div class="extras">
         <div class="box"><h4>🍜 ต้องกิน</h4><ul><li>ก๋วยเตี๋ยวข้ามสะพาน <span class="zh">过桥米线</span></li><li>ไก่ตุ๋นหม้อไอน้ำ <span class="zh">汽锅鸡</span></li></ul></div>
         <div class="box"><h4>🐦 ทะเลสาบเขียวย้ายวัน</h4>ถึงค่ำแล้วนกนางนวลกลับรังหมด ไปให้อาหารนกที่สวนทะเลสาบเขียว <span class="zh">翠湖公园</span> ตอนเย็น D6 หรือเช้า D7 แทน</div>
@@ -749,10 +771,21 @@ html.js{scroll-behavior:auto}
     </div>
     <div class="day-body">
       <ol class="tl">
-        <li><span class="when">เช้า</span><b>รถไฟคุนหมิง → แชงกรีล่า</b><span class="zh">昆明 → 香格里拉站</span><p>มีขบวนตรง ใช้เวลา ~4.5–5.5 ชม. ดูในตั๋วให้ดีว่าออกจากสถานี 昆明站 หรือ 昆明南站 (ถ้าเลือกบินจะใช้เวลา ~1 ชม.) · 💺 นั่ง D+F ลุ้นวิวทะเลสาบเอ๋อไห่ช่วงต้าหลี่</p></li>
-        <li><span class="when">บ่าย</span><b>วัดซงจ้านหลิน “โปตาลาน้อย”</b><span class="zh">噶丹·松赞林寺</span><p>วัดทิเบตหลังใหญ่บนเนินเขา แสงช่วงบ่ายถ่ายรูปออกมาสวยมาก</p></li>
+        <li><span class="when">08:10</span><b>ออกจากที่พัก เดินไปสถานีคุนหมิง</b><span class="zh">昆明站</span><p>ที่พักอยู่ลานเหนือของสถานี เดินไปได้ ถ้ากระเป๋าเยอะเรียก Didi สั้นๆ ไปถึงก่อนรถออกอย่างน้อย 45 นาที ต้องสแกนพาสปอร์ตและตรวจกระเป๋า</p></li>
+        <li><span class="when">09:08</span><b>🚄 C118 คุนหมิง → แชงกรีล่า</b><span class="zh">昆明站 → 香格里拉站</span><p>ถึง 14:25 (~5 ชม. 17 นาที) ผ่านต้าหลี่และลี่เจียง ช่วงหลังลี่เจียงเลขขบวนจะเปลี่ยนเป็น C119 นั่งคันเดิมต่อได้เลย ไม่ต้องลง · 💺 นั่ง D+F ลุ้นวิวทะเลสาบเอ๋อไห่ช่วงต้าหลี่</p></li>
+        <li><span class="when">14:25</span><b>ถึงสถานีแชงกรีล่า → Didi ไปที่พัก</b><span class="zh">香格里拉站 → 纳帕海</span><p>~20 นาที เช็กอินที่เต็นท์ริมทะเลสาบนาพา พักให้ร่างกายชินความสูงก่อน</p></li>
+        <li><span class="when">บ่ายแก่ๆ</span><b>วัดซงจ้านหลิน “โปตาลาน้อย”</b><span class="zh">噶丹·松赞林寺</span><p>วัดทิเบตหลังใหญ่บนเนินเขา แสงช่วงบ่ายถ่ายรูปออกมาสวยมาก</p></li>
         <li><span class="when">เย็น</span><b>เมืองเก่าตู๋เค่อจง + กงล้อมนต์ยักษ์</b><span class="zh">独克宗古城 · 龟山公园大转经筒</span><p>กงล้อมนต์ใหญ่ที่สุดในโลก ต้องช่วยกันหลายคนถึงจะหมุนไหว พอเปิดไฟตอนค่ำจะสวยมาก ✨</p></li>
       </ol>
+      <div class="didi">
+        <h4>🚕 วันนี้เรียก Didi</h4>
+        <div class="dd-row"><span>จาก</span><div class="dd-say"><span class="zh" id="cp1">香格里拉站</span><button type="button" class="copy" data-copy="cp1">คัดลอก</button></div></div>
+        <div class="dd-row"><span>ไป</span><div class="dd-say"><span class="zh" id="cp2">十里天空之境帐篷庄园(香格里拉纳帕海店)</span><button type="button" class="copy" data-copy="cp2">คัดลอก</button></div></div>
+        <p class="dd-meta">⏰ ลงรถไฟ 14:25 แล้วเรียกที่หน้าสถานี · 🕒 ~20 นาที · 💴 ~¥20–30</p>
+        <div class="dd-row"><span>บอกคนขับ</span><div class="dd-say"><span class="zh" id="cp3">师傅您好，我们刚下火车，去这个酒店，有两个行李箱，谢谢！</span><button type="button" class="copy" data-copy="cp3">คัดลอก</button></div></div>
+        <div class="maplinks"><a class="amap" href="iosamap://poi?sourceApplication=yunnan-era&amp;name=%E5%8D%81%E9%87%8C%E5%A4%A9%E7%A9%BA%E4%B9%8B%E5%A2%83%E5%B8%90%E7%AF%B7%E5%BA%84%E5%9B%AD%28%E9%A6%99%E6%A0%BC%E9%87%8C%E6%8B%89%E7%BA%B3%E5%B8%95%E6%B5%B7%E5%BA%97%29&amp;dev=0">🧭 เปิดปลายทางใน Amap</a></div>
+      </div>
+      <p class="dd-tip">วิธีเรียก: เปิดแอป Didi (หรือ Alipay › 滴滴出行) กดคัดลอกชื่อปลายทางไปวางในช่อง “你要去哪儿” เลือกรถ 快车 แล้วโชว์ข้อความให้คนขับ ราคาเป็นค่าประมาณ ดูราคาจริงในแอปตอนเรียก</p>
       <div class="extras">
         <div class="box"><h4>🍲 ต้องกิน</h4><ul><li>หม้อไฟเนื้อจามรี <span class="zh">牦牛肉火锅</span></li><li>ชาเนยทิเบต <span class="zh">酥油茶</span></li></ul></div>
         <div class="box warn"><h4>⚠️ วันนี้ความสูงพุ่งขึ้นทีเดียว</h4>เดินช้าๆ ห้ามวิ่ง งดเหล้า ดื่มน้ำเยอะๆ คืนแรกอย่าอาบน้ำร้อนนาน กลางคืนจะหนาวถึง -10°C</div>
@@ -770,11 +803,31 @@ html.js{scroll-behavior:auto}
     <div class="day-body">
       <ol class="tl">
         <li><span class="when">เช้า</span><b>ทะเลสาบนาพา (อยู่หน้าที่พักเลย!)</b><span class="zh">纳帕海</span><p>ตื่นมาเดินเล่นริมทะเลสาบ หน้าหนาวมีนกกระเรียนคอดำ 🦢 ถ้าเมื่อวานไปวัดซงจ้านหลินไม่ทัน ไปตอนเช้านี้แทนก็ได้</p></li>
-        <li><span class="when">เที่ยง</span><b>รถไฟแชงกรีล่า → ลี่เจียง</b><span class="zh">香格里拉站 → 丽江站</span><p>ใช้เวลา ~1.5 ชม. · 💺 นั่ง D+F ช่วงใกล้ลี่เจียงลุ้นเห็นเขาหิมะมังกรหยก</p></li>
+        <li><span class="when">10:30</span><b>เรียก Didi ไปสถานีแชงกรีล่า</b><span class="zh">香格里拉站</span><p>~20 นาที ถึงสถานีราว 11:00 ก่อนรถออก 1 ชม. (Didi ที่แชงกรีล่ารถน้อย ถ้าเรียกไม่ติดให้ที่พักช่วยเรียกแท็กซี่)</p></li>
+        <li><span class="when">12:00</span><b>🚄 แชงกรีล่า → ลี่เจียง</b><span class="zh">香格里拉站 → 丽江站</span><p>ถึง 13:40 (~1 ชม. 40 นาที) เลขขบวนดูในตั๋ว · 💺 นั่ง D+F ช่วงใกล้ลี่เจียงลุ้นเห็นเขาหิมะมังกรหยก</p></li>
+        <li><span class="when">13:40</span><b>ถึงสถานีลี่เจียง → Didi ไปที่พัก</b><span class="zh">丽江站 → 风居住的街道</span><p>~20 นาที เก็บกระเป๋าแล้วออกไปเที่ยวเมืองเก่าต่อ</p></li>
         <li><span class="when">บ่าย</span><b>เมืองเก่าลี่เจียง + จวนตระกูลมู่</b><span class="zh">丽江古城 · 木府</span><p>เดินเล่นตามตรอกริมคลอง ร้านน่ารักเยอะมาก</p></li>
         <li><span class="when">เย็น</span><b>หอว่านกู่ บนเขาสิงโต</b><span class="zh">狮子山 万古楼</span><p>จุดชมพระอาทิตย์ตก มองเห็นหลังคาทั้งเมืองและเขาหิมะ 🌅</p></li>
         <li><span class="when">ค่ำ</span><b>ลานซื่อฟาง</b><span class="zh">四方街</span><p>เปิดไฟโคมแดงทั้งเมือง มีบาร์และดนตรีสดริมคลอง</p></li>
       </ol>
+      <div class="didi">
+        <h4>🚕 วันนี้เรียก Didi 2 รอบ · รอบแรก ที่พัก → สถานี</h4>
+        <div class="dd-row"><span>จาก</span><div class="dd-say"><span class="zh" id="cp5">十里天空之境帐篷庄园(香格里拉纳帕海店)</span><button type="button" class="copy" data-copy="cp5">คัดลอก</button></div></div>
+        <div class="dd-row"><span>ไป</span><div class="dd-say"><span class="zh" id="cp6">香格里拉站</span><button type="button" class="copy" data-copy="cp6">คัดลอก</button></div></div>
+        <p class="dd-meta">⏰ เรียกรถ 10:30 · ถึงสถานี ~11:00 · 🕒 ~20 นาที · 💴 ~¥20–30</p>
+        <div class="dd-row"><span>บอกคนขับ</span><div class="dd-say"><span class="zh" id="cp7">师傅您好，我们去香格里拉站坐火车，有两个行李箱，谢谢！</span><button type="button" class="copy" data-copy="cp7">คัดลอก</button></div></div>
+        <div class="dd-row"><span>ให้ที่พักเรียกรถ</span><div class="dd-say"><span class="zh" id="cp4">您好，请帮我们叫一辆车去香格里拉火车站，谢谢！</span><button type="button" class="copy" data-copy="cp4">คัดลอก</button></div></div>
+        <div class="maplinks"><a class="amap" href="iosamap://poi?sourceApplication=yunnan-era&amp;name=%E9%A6%99%E6%A0%BC%E9%87%8C%E6%8B%89%E7%AB%99&amp;dev=0">🧭 เปิดปลายทางใน Amap</a></div>
+      </div>
+      <div class="didi">
+        <h4>รอบสอง สถานีลี่เจียง → ที่พัก</h4>
+        <div class="dd-row"><span>จาก</span><div class="dd-say"><span class="zh" id="cp8">丽江站</span><button type="button" class="copy" data-copy="cp8">คัดลอก</button></div></div>
+        <div class="dd-row"><span>ไป</span><div class="dd-say"><span class="zh" id="cp9">风居住的街道</span><button type="button" class="copy" data-copy="cp9">คัดลอก</button></div></div>
+        <p class="dd-meta">⏰ ลงรถไฟ 13:40 แล้วเรียกที่หน้าสถานี · 🕒 ~20 นาที · 💴 ~¥20–30</p>
+        <div class="dd-row"><span>บอกคนขับ</span><div class="dd-say"><span class="zh" id="cp10">师傅您好，我们去这个酒店，有两个行李箱，谢谢！</span><button type="button" class="copy" data-copy="cp10">คัดลอก</button></div></div>
+        <div class="maplinks"><a class="amap" href="iosamap://poi?sourceApplication=yunnan-era&amp;name=%E4%B8%BD%E6%B1%9F%E9%A3%8E%E5%B1%85%E4%BD%8F%E7%9A%84%E8%A1%97%E9%81%93&amp;dev=0">🧭 เปิดปลายทางใน Amap</a></div>
+      </div>
+      <p class="dd-tip">วิธีเรียก: เปิดแอป Didi (หรือ Alipay › 滴滴出行) กดคัดลอกชื่อปลายทางไปวางในช่อง “你要去哪儿” เลือกรถ 快车 แล้วโชว์ข้อความให้คนขับ ราคาเป็นค่าประมาณ ดูราคาจริงในแอปตอนเรียก</p>
       <div class="extras">
         <div class="box"><h4>🥘 ต้องกิน</h4><ul><li>แป้งทอดนาซี <span class="zh">纳西粑粑</span></li><li>หม้อไฟซี่โครงรมควัน <span class="zh">腊排骨火锅</span></li><li>วุ้นถั่วเย็น <span class="zh">鸡豆凉粉</span></li></ul></div>
         <div class="box"><h4>😴 คืนนี้</h4>นอนเร็ว เพราะพรุ่งนี้ต้องตื่นตี 5 ไปสู้บอส ส่วนค่าบำรุงเมืองเก่า ¥50 อาจโดนเรียกเก็บตอนเข้าสถานที่</div>
@@ -814,11 +867,22 @@ html.js{scroll-behavior:auto}
     </div>
     <div class="day-body">
       <ol class="tl">
-        <li><span class="when">เช้า</span><b>สวนสระมังกรดำ</b><span class="zh">黑龙潭公园</span><p>ถ่ายรูปเขาหิมะสะท้อนน้ำได้สวยที่สุดตอนเช้าที่ฟ้าใส 📸</p></li>
-        <li><span class="when">สาย</span><b>รถไฟลี่เจียง → คุนหมิง</b><span class="zh">丽江站 → 昆明</span><p>ใช้เวลา ~3–3.5 ชม. · 💺 นั่ง D+F ลุ้นวิวทะเลสาบเอ๋อไห่ช่วงต้าหลี่</p></li>
-        <li><span class="when">เย็น</span><b>สวนทะเลสาบเขียว (ถ้าถึงทัน)</b><span class="zh">翠湖公园</span><p>หน้าหนาวนกนางนวลจากไซบีเรียมาเป็นพันตัว ซื้อขนมปังโยนให้นกแล้วถ่ายรูปได้เลย 🐦 ไปก่อนฟ้ามืด</p></li>
+        <li><span class="when">เช้า</span><b>สวนสระมังกรดำ</b><span class="zh">黑龙潭公园</span><p>เช้านี้ว่าง ถ่ายรูปเขาหิมะสะท้อนน้ำได้สวยที่สุดตอนเช้าที่ฟ้าใส 📸 กลับไปเอากระเป๋าที่พักก่อน 11:30</p></li>
+        <li><span class="when">11:45</span><b>เรียก Didi ไปสถานีลี่เจียง</b><span class="zh">丽江站</span><p>~20 นาที ถึงสถานีราว 12:10 ก่อนรถออกเกือบ 1 ชม.</p></li>
+        <li><span class="when">13:01</span><b>🚄 C456 ลี่เจียง → คุนหมิง (ชั้นหนึ่ง)</b><span class="zh">丽江站 → 昆明站</span><p>ถึง 17:01 (~4 ชม.) ลงที่สถานีคุนหมิง 昆明站 ไม่ใช่คุนหมิงใต้ · 💺 นั่ง D+F ลุ้นวิวทะเลสาบเอ๋อไห่ช่วงต้าหลี่</p></li>
+        <li><span class="when">17:30</span><b>สวนทะเลสาบเขียว (ถ้าถึงทัน)</b><span class="zh">翠湖公园</span><p>หน้าหนาวนกนางนวลจากไซบีเรียมาเป็นพันตัว ซื้อขนมปังโยนให้นกแล้วถ่ายรูปได้เลย 🐦 ไปก่อนฟ้ามืด</p></li>
         <li><span class="when">ค่ำ</span><b>ช้อปของฝาก แถวหนานผิงเจีย</b><span class="zh">南屏街 · 昆明老街</span><p>ชาผู่เอ๋อ กาแฟยูนนาน ขนมเปี๊ยะดอกไม้ เห็ดแห้ง เดินจากทะเลสาบเขียวไม่ไกล</p></li>
       </ol>
+      <div class="didi">
+        <h4>🚕 วันนี้เรียก Didi</h4>
+        <div class="dd-row"><span>จาก</span><div class="dd-say"><span class="zh" id="cp11">风居住的街道</span><button type="button" class="copy" data-copy="cp11">คัดลอก</button></div></div>
+        <div class="dd-row"><span>ไป</span><div class="dd-say"><span class="zh" id="cp12">丽江站</span><button type="button" class="copy" data-copy="cp12">คัดลอก</button></div></div>
+        <p class="dd-meta">⏰ เรียกรถ 11:45 · ถึงสถานี ~12:10 · 🕒 ~20 นาที · 💴 ~¥20–30</p>
+        <div class="dd-row"><span>บอกคนขับ</span><div class="dd-say"><span class="zh" id="cp13">师傅您好，我们去丽江站坐火车，有两个行李箱，谢谢！</span><button type="button" class="copy" data-copy="cp13">คัดลอก</button></div></div>
+        <div class="maplinks"><a class="amap" href="iosamap://poi?sourceApplication=yunnan-era&amp;name=%E4%B8%BD%E6%B1%9F%E7%AB%99&amp;dev=0">🧭 เปิดปลายทางใน Amap</a></div>
+      </div>
+      <p class="dd-tip">ถึงคุนหมิง 17:01 ที่ 昆明站 ยังไม่มีข้อมูลโรงแรมคืนนี้ ได้แล้วจะใส่การ์ด Didi ขาสถานี → โรงแรมให้</p>
+      <p class="dd-tip">วิธีเรียก: เปิดแอป Didi (หรือ Alipay › 滴滴出行) กดคัดลอกชื่อปลายทางไปวางในช่อง “你要去哪儿” เลือกรถ 快车 แล้วโชว์ข้อความให้คนขับ ราคาเป็นค่าประมาณ ดูราคาจริงในแอปตอนเรียก</p>
       <div class="extras">
         <div class="box"><h4>🍄 ต้องกิน</h4>หม้อไฟเห็ดยูนนาน <span class="zh">菌子火锅</span> ต้องต้มให้ครบเวลาตามที่ร้านบอก ห้ามคีบกินก่อนสุก จริงจังนะ!</div>
       </div>
@@ -1007,7 +1071,7 @@ html.js{scroll-behavior:auto}
 <section class="page" id="booking">
   <a class="back" href="#more">‹ เพิ่มเติม</a>
   <h2 class="h2 fun">📌 ข้อมูลจองของเรา</h2>
-  <p class="lead">เวลาทั้งหมดเป็นเวลาท้องถิ่น (จีนเร็วกว่าไทย 1 ชม.) · เหลือรถไฟ 3 ขบวน กับโรงแรมคุนหมิงคืน 9 ธ.ค. ส่งมาได้เลย</p>
+  <p class="lead">เวลาทั้งหมดเป็นเวลาท้องถิ่น (จีนเร็วกว่าไทย 1 ชม.) · เหลือแค่โรงแรมคุนหมิงคืน 9 ธ.ค. ส่งมาได้เลย</p>
   <div class="ticket" style="--c:var(--pink)">
     <div class="tk-top"><span>✈️ ขาไป · ศ. 4 ธ.ค.</span><span class="tk-no fun">MU6088</span></div>
     <div class="tk-row">
@@ -1047,7 +1111,34 @@ html.js{scroll-behavior:auto}
     <div class="ht"><b>กระเช้า Glacier Park + รถรับส่งในอุทยาน (ไป-กลับ) + โชว์ Impression Lijiang</b><span class="zh">冰川公园索道 · 印象丽江</span><small>👫 จองแล้ว 2 คน (ROIN + แฟน แพ็กเดียวกัน คนละเวาเชอร์) · ของ ROIN ฿1,551.97 · ยกเลิกได้แบบมีเงื่อนไข · เปิดเวาเชอร์เช็กรอบเวลาขึ้นกระเช้า รอบโชว์ และรวมค่าเข้าอุทยาน (门票) หรือยัง</small></div>
     <div class="tk-foot">ตั๋วระบุชื่อ ต่างคนต่างพกพาสปอร์ตตัวจริงของตัวเอง</div>
   </div>
-  <div class="todo-fill"><b>🚄 ตั๋วรถไฟ 3 ขบวน</b><p>รอใส่ · 💺 จองที่นั่ง D+F ฝั่งที่มี 2 ที่ ได้นั่งติดกัน และ F ติดหน้าต่าง รีวิวคนจีนบอกว่าเห็นวิวทะเลสาบเอ๋อไห่ เขาชางซาน และเขาหิมะมังกรหยกช่วงใกล้ลี่เจียง</p></div>
+  <div class="ticket" style="--c:var(--lav)">
+    <div class="tk-top"><span>🚄 อา. 6 ธ.ค. · ซื้อตั๋วแล้ว</span><span class="tk-no fun">C118</span></div>
+    <div class="tk-row">
+      <div><b class="fun">09:08</b><span>KMG</span><small class="zh">昆明站</small></div>
+      <div class="tk-mid">5 ชม. 17 นาที<span>🚄</span></div>
+      <div class="tk-end"><b class="fun">14:25</b><span>SGL</span><small class="zh">香格里拉站</small></div>
+    </div>
+    <div class="tk-foot">ผ่านต้าหลี่ ลี่เจียง · หลังลี่เจียงเลขขบวนเปลี่ยนเป็น C119 นั่งต่อได้เลย · ราคาใน Trip.com ฿4,313.74</div>
+  </div>
+  <div class="ticket" style="--c:var(--orange)">
+    <div class="tk-top"><span>🚄 จ. 7 ธ.ค. · ซื้อตั๋วแล้ว</span><span class="tk-no fun">ดูในตั๋ว</span></div>
+    <div class="tk-row">
+      <div><b class="fun">12:00</b><span>SGL</span><small class="zh">香格里拉站</small></div>
+      <div class="tk-mid">1 ชม. 40 นาที<span>🚄</span></div>
+      <div class="tk-end"><b class="fun">13:40</b><span>LJ</span><small class="zh">丽江站</small></div>
+    </div>
+    <div class="tk-foot">ราคาใน Trip.com ฿755.86</div>
+  </div>
+  <div class="ticket" style="--c:var(--mint)">
+    <div class="tk-top"><span>🚄 พ. 9 ธ.ค. · ชั้นหนึ่ง</span><span class="tk-no fun">C456</span></div>
+    <div class="tk-row">
+      <div><b class="fun">13:01</b><span>LJ</span><small class="zh">丽江站</small></div>
+      <div class="tk-mid">4 ชม.<span>🚄</span></div>
+      <div class="tk-end"><b class="fun">17:01</b><span>KMG</span><small class="zh">昆明站</small></div>
+    </div>
+    <div class="tk-foot">⚠️ ในแคปตั๋วนี้ยังเป็นแบบจองล่วงหน้า ระบบจะออกตั๋วเองเมื่อเปิดขาย (28 พ.ย. 15:46 น.) เช็กใน Trip.com ว่าขึ้น “ออกตั๋วแล้ว”</div>
+  </div>
+  <p class="note">💺 จองที่นั่ง D+F ฝั่งที่มี 2 ที่ ได้นั่งติดกัน และ F ติดหน้าต่าง รีวิวคนจีนบอกว่าเห็นวิวทะเลสาบเอ๋อไห่ เขาชางซาน และเขาหิมะมังกรหยกช่วงใกล้ลี่เจียง · เข้าสถานีด้วยพาสปอร์ตเล่มที่ใช้จอง ไปถึงก่อนรถออกอย่างน้อย 45 นาที</p>
 </section>
 
 <!-- ========== OUTFITS ========== -->
@@ -1088,7 +1179,7 @@ html.js{scroll-behavior:auto}
 <footer>
   <div class="fun">see you at 4,680 m 🐉❄️</div>
   <div>เดินทางปลอดภัย กลับมาพร้อมรูปปังๆ นะ</div>
-  <div class="ver">อัปเดตล่าสุด <span id="ver"><!--ver-->28 พ.ย. 2026 14:59 น.<!--/ver--></span></div>
+  <div class="ver">อัปเดตล่าสุด <span id="ver"><!--ver-->28 พ.ย. 2026 15:09 น.<!--/ver--></span></div>
   <div class="ver" id="offline-ok" hidden>📴 เก็บไว้ในเครื่องแล้ว เปิดได้แม้ไม่มีเน็ต</div>
   <button class="reload" id="reload" type="button" hidden onclick="location.reload()">🔄 โหลดฉบับล่าสุด</button>
 </footer>
@@ -1226,10 +1317,10 @@ html.js{scroll-behavior:auto}
   var PLAN = {
     '2026-12-04':{c:'kmg', from:'bkk', d:'d1', msg:'วันแรก! MU6088 บิน 15:05 จากสุวรรณภูมิ ถึงคุนหมิง 18:30', sleep:' Gefei VX Hotel'},
     '2026-12-05':{c:'kmg', d:'d2', msg:'วันป่าหินสือหลิน + พระอาทิตย์ตกที่เขื่อนไห่เกิ่ง', sleep:' Gefei VX Hotel'},
-    '2026-12-06':{c:'sgl', from:'kmg', d:'d3', msg:'วันย้ายเมือง: รถไฟคุนหมิง → แชงกรีล่า ความสูงพุ่ง เดินช้าๆ นะ', sleep:'เต็นท์ริมทะเลสาบนาพา ⛺'},
-    '2026-12-07':{c:'lj', from:'sgl', d:'d4', msg:'วันย้ายเมือง: รถไฟแชงกรีล่า → ลี่เจียง', sleep:' 风居住的街道'},
+    '2026-12-06':{c:'sgl', from:'kmg', d:'d3', msg:'วันย้ายเมือง: C118 09:08 คุนหมิง → แชงกรีล่า 14:25 ความสูงพุ่ง เดินช้าๆ นะ', sleep:'เต็นท์ริมทะเลสาบนาพา ⛺'},
+    '2026-12-07':{c:'lj', from:'sgl', d:'d4', msg:'วันย้ายเมือง: เรียก Didi 10:30 · รถไฟ 12:00 แชงกรีล่า → ลี่เจียง 13:40', sleep:' 风居住的街道'},
     '2026-12-08':{c:'lj', also:'yl', d:'d5', msg:'วันบอสใหญ่! ขึ้นเขาหิมะมังกรหยก 🐉 ออกจากที่พัก 06:00 · กระเช้า + โชว์จองแล้ว', sleep:' 风居住的街道'},
-    '2026-12-09':{c:'kmg', from:'lj', d:'d6', msg:'วันย้ายเมือง: รถไฟลี่เจียง → คุนหมิง', sleep:'คุนหมิง'},
+    '2026-12-09':{c:'kmg', from:'lj', d:'d6', msg:'วันย้ายเมือง: เรียก Didi 11:45 · C456 13:01 ลี่เจียง → คุนหมิง 17:01', sleep:'คุนหมิง'},
     '2026-12-10':{c:'bkk', from:'kmg', d:'d7', msg:'วันกลับบ้าน! ถึงสนามบิน 10:20 · MU741 บิน 13:20', sleep:'บ้าน 🏠'}
   };
   var GKEY = 'yunnan-era-gps', gpsMem = null;
@@ -1271,9 +1362,10 @@ html.js{scroll-behavior:auto}
   })();
   var LEGS = [
     {d:'2026-12-04', dep:'16:05', arr:'18:30'},   // MU6088 leaves 15:05 Thai time = 16:05 China
-    {d:'2026-12-06'}, {d:'2026-12-07'},            // train times not booked yet: whole day counts as moving
+    {d:'2026-12-06', dep:'09:08', arr:'14:25'},   // C118 Kunming -> Shangri-La
+    {d:'2026-12-07', dep:'12:00', arr:'13:40'},   // Shangri-La -> Lijiang
     {d:'2026-12-08', dep:'06:00', arr:'07:30'},   // Lijiang -> snow mountain, back to Lijiang at night
-    {d:'2026-12-09'},
+    {d:'2026-12-09', dep:'13:01', arr:'17:01'},   // C456 Lijiang -> Kunming
     {d:'2026-12-10', dep:'13:20', arr:'15:55'}    // MU741 lands 14:55 Thai time = 15:55 China
   ];
   var STOPCITY = ['bkk','kmg','sgl','lj','yl','kmg','bkk'];
@@ -1550,6 +1642,16 @@ html.js{scroll-behavior:auto}
     });
   });
   loadPack();
+
+  // copy buttons (Didi cards): copy the Chinese text to paste into Didi / chat
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var t = document.getElementById(btn.getAttribute('data-copy')).textContent;
+      var done = function(){ btn.textContent = 'คัดลอกแล้ว ✓'; btn.classList.add('ok'); setTimeout(function(){ btn.textContent = 'คัดลอก'; btn.classList.remove('ok'); }, 1600); };
+      if (navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(done, function(){}); }
+      else { var r = document.createRange(); r.selectNodeContents(document.getElementById(btn.getAttribute('data-copy'))); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); try { document.execCommand('copy'); done(); } catch(e){} }
+    });
+  });
 
   // taxi overlay
   var ov = document.getElementById('ov');

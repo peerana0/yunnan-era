@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff3e2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16132a" media="(prefers-color-scheme: dark)">
+<!-- home-screen app (ใช้ตอนเปิดจากลิงก์เว็บ ถ้าเปิดจากแอป Files ส่วนนี้ไม่มีผลอะไร) -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Yunnan Era">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Yunnan Era ❄️</title>
+<style>
+:root{
+  --bg:#fff3e2; --dot:#f0d9bb; --paper:#ffffff; --ink:#1d1a2f; --line:#1d1a2f; --shadow:#1d1a2f;
+  --muted:#6b6480; --on:#1d1a2f;
+  --pink:#ff8cc6; --lime:#c9f53b; --sky:#8fd8ff; --lav:#c8b6ff; --sun:#ffe45c; --orange:#ffb26b; --mint:#86f0c8; --red:#ff5d5d;
+  --r:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16132a; --dot:#2a2547; --paper:#221e3d; --ink:#f7f1ff; --line:#f7f1ff; --shadow:#000;
+    --muted:#b9b0d6;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16132a; --dot:#2a2547; --paper:#221e3d; --ink:#f7f1ff; --line:#f7f1ff; --shadow:#000; --muted:#b9b0d6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); background:var(--bg);
+  background-image:radial-gradient(var(--dot) 1.4px, transparent 1.6px);
+  background-size:18px 18px;
+  font-family:-apple-system, BlinkMacSystemFont, "Sukhumvit Set", "Thonburi", "PingFang SC", "Segoe UI", "Noto Sans Thai", sans-serif;
+  line-height:1.55; font-size:16px;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.fun{font-family:"Chalkboard SE","Marker Felt","Comic Sans MS","Sukhumvit Set",-apple-system,sans-serif}
+.nw{white-space:nowrap}
+.zh{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;padding:34px 16px 26px;max-width:720px;margin:0 auto;overflow:hidden}
+.kicker{display:inline-block;background:var(--sun);color:var(--on);border:2.5px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:800;font-size:13px;letter-spacing:.08em;transform:rotate(-3deg);box-shadow:3px 3px 0 var(--shadow)}
+.hero h1{margin:14px 0 4px;font-size:clamp(58px,17vw,108px);line-height:.88;letter-spacing:-.02em;font-weight:900}
+.hero h1 .era{display:inline-block;background:var(--pink);color:var(--on);padding:0 14px 6px;border:3px solid var(--line);border-radius:22px;transform:rotate(-2.5deg);box-shadow:6px 6px 0 var(--shadow);margin-top:8px}
+.hero .sub{font-size:18px;font-weight:700;margin:18px 0 0}
+.hero .sub small{display:block;font-weight:500;color:var(--muted);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.stat{background:var(--paper);border:2.5px solid var(--line);border-radius:16px;padding:8px 4px;text-align:center;box-shadow:3px 3px 0 var(--shadow)}
+.stat b{display:block;font-size:20px;line-height:1.1}
+.stat span{font-size:11.5px;color:var(--muted);font-weight:600}
+.stat:nth-child(1){transform:rotate(-2deg)} .stat:nth-child(2){transform:rotate(1.5deg)} .stat:nth-child(3){transform:rotate(-1deg)} .stat:nth-child(4){transform:rotate(2deg)}
+.countdown{margin-top:20px;display:flex;align-items:center;gap:10px;background:var(--lime);color:var(--on);border:2.5px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:800;box-shadow:4px 4px 0 var(--shadow)}
+.countdown .big{font-size:30px;line-height:1}
+.sticker{position:absolute;font-size:34px;width:58px;height:58px;display:grid;place-items:center;background:var(--paper);border:2.5px solid var(--line);border-radius:50%;box-shadow:3px 3px 0 var(--shadow);animation:bob 3.2s ease-in-out infinite}
+.s1{top:22px;right:18px;transform:rotate(12deg);background:var(--sky)}
+.s2{top:122px;right:46px;font-size:28px;width:48px;height:48px;animation-delay:-1.2s;background:var(--lav)}
+.s3{top:84px;right:-6px;font-size:24px;width:42px;height:42px;animation-delay:-2s;background:var(--sun)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+
+/* ---------- WHERE AM I (JS only) ---------- */
+.here{position:relative;margin-top:18px;background:var(--paper);border:2.5px solid var(--line);border-radius:20px;padding:12px 14px;box-shadow:5px 5px 0 var(--shadow);transform:rotate(-.8deg)}
+.here-head{display:flex;align-items:center;gap:10px}
+.here-pin{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:23px;background:var(--red);border:2.5px solid var(--line);box-shadow:2px 2px 0 var(--shadow)}
+.here-head small{display:block;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.03em}
+.here-head b{display:block;font-size:25px;line-height:1.15}
+.here-zh{font-size:14px;font-weight:700;color:var(--muted)}
+.here-emoji{margin-left:auto;flex:none;font-size:34px;transform:rotate(8deg)}
+.here-msg{margin:8px 0 0;font-weight:700;font-size:15px}
+.here-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12.5px;font-weight:800;padding:2px 10px;border:2px solid var(--line);border-radius:999px;background:var(--c);color:var(--on);text-decoration:none}
+.here-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.here-btn{appearance:none;-webkit-appearance:none;font:inherit;font-size:13.5px;font-weight:800;text-decoration:none;color:var(--on);background:var(--sun);border:2px solid var(--line);border-radius:999px;padding:5px 12px;box-shadow:2px 2px 0 var(--shadow);cursor:pointer}
+.here-btn:active{transform:translate(2px,2px);box-shadow:none}
+.here-btn:disabled{opacity:.6}
+#here-taxi{background:var(--sky)} #here-gps{background:var(--lav)}
+.here-src{margin:8px 0 0;font-size:12px;color:var(--muted);font-weight:600}
+.is-here{outline:3px dashed var(--red);outline-offset:3px}
+.taxi.is-here .th>span:last-child::before{content:"📍 "}
+.w.is-here b::after{content:" 📍"}
+.bar.is-today{outline:3px dashed var(--red);outline-offset:3px}
+
+/* ---------- MARQUEE ---------- */
+.marquee{border-block:3px solid var(--line);background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;margin:6px 0 0}
+.marquee .track{display:inline-block;padding:9px 0;font-weight:800;font-size:15px;animation:slide 28s linear infinite}
+.marquee .track span{margin:0 14px}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- NAV ---------- */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px dashed var(--line)}
+.nav .row{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:720px;margin:0 auto;scrollbar-width:none}
+.nav .row::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;font-weight:800;font-size:14px;padding:6px 12px;border:2px solid var(--line);border-radius:999px;background:var(--paper);box-shadow:2px 2px 0 var(--shadow)}
+.nav a:active{transform:translate(2px,2px);box-shadow:none}
+
+/* ---------- SECTIONS ---------- */
+section{padding:30px 0 6px;scroll-margin-top:60px}
+.h2{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:26px;font-weight:900;line-height:1.15}
+.h2 .tag{font-size:13px;font-weight:800;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:2px 10px;transform:rotate(3deg)}
+.lead{color:var(--muted);margin:0 0 16px;font-size:15px}
+.card{position:relative;background:var(--paper);border:2.5px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:5px 5px 0 var(--shadow);margin-bottom:16px}
+.tape::before{content:"";position:absolute;top:-12px;left:50%;width:92px;height:24px;transform:translateX(-50%) rotate(-4deg);background:repeating-linear-gradient(45deg,rgba(255,140,198,.75) 0 8px,rgba(255,255,255,.75) 8px 16px);border:1.5px solid rgba(0,0,0,.15);border-radius:3px}
+
+/* urgent */
+.urgent{background:var(--sun);color:var(--on);--line2:#1d1a2f}
+.urgent h3{margin:0 0 10px;font-size:20px}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:2px dashed rgba(29,26,47,.35)}
+.mission:first-of-type{border-top:0}
+.mission .ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:#fff;border:2px solid #1d1a2f}
+.mission b{display:block}
+.mission p{margin:2px 0 0;font-size:14.5px}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:1px 8px;border-radius:999px;border:2px solid #1d1a2f;background:#fff;color:#1d1a2f;vertical-align:1px}
+.pill.hot{background:var(--red);color:#fff}
+
+/* route / altitude */
+.coaster{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:220px;margin-top:6px;padding-top:30px}
+.bar{position:relative;height:var(--h);border:2.5px solid var(--line);border-radius:14px 14px 6px 6px;background:var(--c);box-shadow:3px 3px 0 var(--shadow);display:flex;align-items:flex-start;justify-content:center}
+.bar .m{position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-size:11.5px;font-weight:800;white-space:nowrap}
+.bar .e{margin-top:6px;font-size:18px}
+.coaster-x{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px;text-align:center;font-size:11.5px;font-weight:700;line-height:1.25}
+.coaster-x small{display:block;color:var(--muted);font-weight:600}
+.legend{margin:12px 0 0;font-size:14px;color:var(--muted)}
+
+/* weather */
+.wx{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.w{border:2.5px solid var(--line);border-radius:18px;padding:12px;background:var(--c);color:var(--on);box-shadow:4px 4px 0 var(--shadow)}
+.w .e{font-size:30px;line-height:1}
+.w b{display:block;font-size:16px;margin-top:4px}
+.w .t{font-size:24px;font-weight:900;line-height:1.2}
+.w p{margin:2px 0 0;font-size:13px}
+.w .live{margin-top:7px;padding-top:6px;border-top:2px dashed rgba(29,26,47,.35);font-size:12.5px;font-weight:700;line-height:1.4}
+.w .live .now{font-size:14px;font-weight:900}
+.w .live ul{list-style:none;margin:2px 0 0;padding:0}
+.w .live .avg{font-weight:600;opacity:.7;margin-top:3px}
+.wxday{display:inline-block;margin:5px 0 0 4px;font-size:12px;font-weight:800;background:#fff;color:#1d1a2f;border:2px solid #1d1a2f;border-radius:10px;padding:0 8px;vertical-align:top}
+
+/* days */
+.day{padding:0;overflow:hidden}
+.day:nth-of-type(odd){transform:rotate(-.6deg)} .day:nth-of-type(even){transform:rotate(.6deg)}
+.day-head{display:flex;gap:12px;align-items:center;padding:14px 16px;background:var(--c);color:var(--on);border-bottom:2.5px solid var(--line)}
+.dnum{flex:none;width:60px;height:60px;border-radius:16px;background:#fff;border:2.5px solid #1d1a2f;display:grid;place-items:center;text-align:center;line-height:1}
+.dnum b{font-size:26px;display:block}
+.dnum span{font-size:10.5px;font-weight:800;letter-spacing:.06em}
+.day-head h3{margin:0;font-size:20px;line-height:1.2}
+.day-head p{margin:2px 0 0;font-size:13.5px;font-weight:700;opacity:.85}
+.vibe{display:inline-block;margin-top:5px;font-size:12px;font-weight:800;background:#1d1a2f;color:#fff;border-radius:999px;padding:1px 9px}
+.today-badge{display:none;margin-left:6px;background:var(--red);color:#fff;font-size:12px;font-weight:800;padding:1px 8px;border-radius:999px;border:2px solid #1d1a2f}
+.day.is-today{outline:4px dashed var(--red);outline-offset:4px}
+.day.is-today .today-badge{display:inline-block}
+.day-body{padding:6px 16px 16px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:10px 0 10px 64px;border-left:0}
+.tl li+li{border-top:1.5px dashed color-mix(in srgb,var(--ink) 25%,transparent)}
+.tl .when{position:absolute;left:0;top:11px;width:54px;font-size:12px;font-weight:800;text-align:center;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:2px 0}
+.tl b{display:block}
+.tl .zh{font-size:14px;color:var(--muted)}
+.tl p{margin:2px 0 0;font-size:14.5px}
+.extras{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.box{flex:1 1 220px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;background:var(--bg)}
+.box h4{margin:0 0 4px;font-size:14px}
+.box ul{margin:0;padding-left:18px}
+.box.warn{background:color-mix(in srgb,var(--red) 18%,var(--paper))}
+.sleep{margin-top:12px;font-size:13.5px;font-weight:700;color:var(--muted)}
+
+/* taxi */
+.taxi-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.taxi{appearance:none;font:inherit;color:var(--on);text-align:left;width:100%;cursor:pointer;border:2.5px solid var(--line);border-radius:18px;padding:12px 14px;background:var(--c,#fff);box-shadow:4px 4px 0 var(--shadow);display:block}
+.taxi:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--shadow)}
+.taxi .th{font-size:13px;font-weight:800;display:flex;justify-content:space-between;gap:8px}
+.taxi .cn{display:block;font-size:30px;font-weight:800;line-height:1.25;margin:4px 0 2px;word-break:break-all}
+.taxi .py{font-size:12.5px;opacity:.75}
+.taxi .addr{display:block;font-size:15px;font-weight:600}
+.hint{font-size:13px;color:var(--muted);margin:-6px 0 14px}
+.overlay{position:fixed;inset:0;z-index:50;background:#fffdf5;color:#1d1a2f;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;gap:18px}
+.overlay.on{display:flex}
+.overlay .say{font-size:22px;font-weight:700}
+.overlay .cn{font-size:clamp(44px,13vw,84px);font-weight:900;line-height:1.2;word-break:break-all}
+.overlay .addr{font-size:24px;font-weight:600}
+.overlay .x{font-size:15px;color:#6b6480;border:2px solid #1d1a2f;border-radius:999px;padding:6px 16px;background:#fff}
+
+/* phrases */
+.phr{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.p{border:2.5px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--paper);box-shadow:3px 3px 0 var(--shadow)}
+.p .th{font-size:13px;font-weight:800;color:var(--muted)}
+.p .zh{display:block;font-size:22px;font-weight:800;line-height:1.3}
+.p .kk{display:block;font-size:14px;font-weight:700;background:var(--c);color:var(--on);border-radius:8px;padding:0 6px;margin-top:3px;width:fit-content}
+.p .py{font-size:12px;color:var(--muted)}
+
+/* apps */
+.apps{display:grid;gap:10px}
+.app{display:flex;gap:12px;align-items:flex-start;border:2.5px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--paper);box-shadow:3px 3px 0 var(--shadow)}
+.app .ic{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:24px;border:2px solid var(--line);background:var(--c)}
+.app b{display:block}
+.app p{margin:1px 0 0;font-size:14px}
+
+/* checklist */
+.check{list-style:none;margin:0;padding:0;columns:2;column-gap:14px}
+.check li{break-inside:avoid;margin:0 0 8px}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14.5px;line-height:1.35;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--paper)}
+.check input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:2.5px solid var(--line);border-radius:7px;background:var(--bg);display:grid;place-items:center}
+.check input:checked{background:var(--lime)}
+.check input:checked::after{content:"✓";font-weight:900;color:#1d1a2f;font-size:15px;line-height:1}
+.check input:checked + span{text-decoration:line-through;opacity:.55}
+.progress{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-weight:800;font-size:14px}
+.progress .rail{flex:1;height:14px;border:2px solid var(--line);border-radius:999px;background:var(--paper);overflow:hidden}
+.progress .fill{height:100%;width:0;background:repeating-linear-gradient(45deg,var(--pink) 0 8px,var(--lav) 8px 16px);transition:width .3s}
+
+/* altitude */
+.alt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.alt{border:2.5px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--c);color:var(--on);font-size:14px}
+.alt h4{margin:0 0 4px;font-size:15px}
+.alt ul{margin:0;padding-left:18px}
+
+/* table */
+.price{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px}
+.price td{padding:9px 6px;border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent);vertical-align:top}
+.price td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.price tr:last-child td{border-bottom:0}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+
+/* sos */
+.sos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.sos a{text-decoration:none;text-align:center;border:2.5px solid var(--line);border-radius:16px;padding:10px 4px;background:var(--c);color:var(--on);box-shadow:3px 3px 0 var(--shadow)}
+.sos b{display:block;font-size:24px;line-height:1.1}
+.sos span{font-size:12px;font-weight:800}
+.ticket{border:2.5px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:4px 4px 0 var(--shadow);margin-top:12px;overflow:hidden}
+.tk-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:var(--c);color:var(--on);font-weight:800;font-size:14px;border-bottom:2.5px dashed var(--line)}
+.tk-no{font-size:18px;background:#fff;border:2px solid #1d1a2f;border-radius:999px;padding:0 10px;transform:rotate(2deg)}
+.tk-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;padding:10px 12px 4px}
+.tk-row b{display:block;font-size:30px;line-height:1.05}
+.tk-row span{display:block;font-weight:900;font-size:15px;letter-spacing:.06em}
+.tk-row small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.tk-end{text-align:right}
+.tk-mid{text-align:center;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.2}
+.tk-mid span{font-size:22px;color:var(--ink);letter-spacing:0}
+.tk-foot{padding:4px 12px 10px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.todo-fill{border:2.5px dashed var(--line);border-radius:16px;padding:12px 14px;margin-top:10px;background:var(--paper)}
+.todo-fill b{display:block}
+.todo-fill p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+
+footer{text-align:center;padding:30px 16px 50px;font-weight:700;color:var(--muted)}
+footer .fun{font-size:22px;color:var(--ink)}
+footer .ver{font-size:12.5px;font-weight:600;margin-top:8px}
+[hidden]{display:none!important}
+
+@media (max-width:420px){
+  .phr{grid-template-columns:1fr 1fr}
+  .check{columns:1}
+  .alt-grid{grid-template-columns:1fr}
+  .stat b{font-size:17px}
+  .sos{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:640px){ .taxi-grid{grid-template-columns:1fr 1fr} }
+@media (prefers-reduced-motion:reduce){ .sticker,.marquee .track{animation:none} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="sticker s1" aria-hidden="true">🐉</div>
+  <div class="sticker s2" aria-hidden="true">🐮</div>
+  <div class="sticker s3" aria-hidden="true">❄️</div>
+  <span class="kicker fun">✈︎ TRIP FILE No.01</span>
+  <h1 class="fun">YUNNAN<br><span class="era">ERA</span></h1>
+  <p class="sub">ทริปหนาวแต่ใจฟู 🫶 4–10 ธ.ค. 2026
+    <small><span class="nw">คุนหมิง →</span> <span class="nw">แชงกรีล่า →</span> <span class="nw">ลี่เจียง →</span> <span class="nw">เขาหิมะมังกรหยก →</span> <span class="nw">คุนหมิง</span></small></p>
+  <div class="stats">
+    <div class="stat"><b class="fun">7</b><span>วันเต็มๆ</span></div>
+    <div class="stat"><b class="fun">4</b><span>สถานี</span></div>
+    <div class="stat"><b class="fun">4,680</b><span>เมตร สูงสุด</span></div>
+    <div class="stat"><b class="fun">-10°</b><span>หนาวสุด</span></div>
+  </div>
+  <div class="countdown" id="countdown"><span class="big">🧳</span><span id="cd-text">บินศุกร์ 4 ธ.ค. 15:05 MU6088 เตรียมตัวให้พร้อม!</span></div>
+  <div class="here" id="here" hidden>
+    <div class="here-head">
+      <span class="here-pin" aria-hidden="true">📍</span>
+      <div><small id="here-label">ตอนนี้อยู่ที่</small><b class="fun" id="here-city"></b><span class="here-zh zh" id="here-zh"></span></div>
+      <span class="here-emoji" id="here-emoji" aria-hidden="true"></span>
+    </div>
+    <p class="here-msg" id="here-msg"></p>
+    <div class="here-chips" id="here-chips"></div>
+    <div class="here-act">
+      <a class="here-btn" id="here-go" href="#urgent"></a>
+      <a class="here-btn" id="here-taxi" href="#taxi">🚕 แท็กซี่เมืองนี้</a>
+      <button class="here-btn" id="here-gps" type="button" hidden>📡 เช็กจาก GPS</button>
+    </div>
+    <p class="here-src" id="here-src"></p>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>昆明 คุนหมิง</span><span>✦</span><span>香格里拉 แชงกรีล่า</span><span>✦</span><span>丽江 ลี่เจียง</span><span>✦</span><span>玉龙雪山 มังกรหยก</span><span>✦</span><span>ห้ามลืมเสื้อขนเป็ด 🧥</span><span>✦</span>
+  <span>昆明 คุนหมิง</span><span>✦</span><span>香格里拉 แชงกรีล่า</span><span>✦</span><span>丽江 ลี่เจียง</span><span>✦</span><span>玉龙雪山 มังกรหยก</span><span>✦</span><span>ห้ามลืมเสื้อขนเป็ด 🧥</span><span>✦</span>
+</div></div>
+
+<nav class="nav" aria-label="เมนู"><div class="row">
+  <a href="#urgent">🚨 ด่วน</a>
+  <a href="#route">🎢 เส้นทาง</a>
+  <a href="#plan">🗓️ แผนรายวัน</a>
+  <a href="#taxi">🚕 การ์ดแท็กซี่</a>
+  <a href="#talk">🗣️ ภาษาจีน</a>
+  <a href="#apps">📱 แอป</a>
+  <a href="#pack">🎒 ของต้องแพ็ก</a>
+  <a href="#altitude">🫁 แพ้ความสูง</a>
+  <a href="#money">💸 ค่าเข้า</a>
+  <a href="#sos">🆘 ฉุกเฉิน</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ========== URGENT ========== -->
+<section id="urgent">
+  <h2 class="h2 fun">🚨 ภารกิจก่อนบิน <span class="tag">ทำเลย!</span></h2>
+  <p class="lead">เหลือเวลาไม่ถึงอาทิตย์แล้ว เคลียร์ให้หมดก่อนบินนะ</p>
+  <div class="card urgent tape">
+    <h3 class="fun">Mission list ✅</h3>
+    <div class="mission"><div class="ico">🐉</div><div><b>จองตั๋วเขาหิมะมังกรหยก <span class="pill hot">สำคัญสุด</span></b>
+      <p>ตั๋วเป็นแบบระบุชื่อ (ใช้พาสปอร์ต) และเลือกรอบเวลา รีวิวล่าสุดบอกว่าเปิดขาย <b>7 วันล่วงหน้า เวลา 20:00 เวลาจีน</b> ถ้าจะไปวันที่ 8 ธ.ค. ให้กดวันที่ <b>1 ธ.ค. ตอน 19:00 เวลาไทย</b> ตั๋วกระเช้าใหญ่หมดไวมาก ซื้อผ่านมินิโปรแกรม WeChat 「丽江旅游集团」 หรือ Trip.com ก็ได้</p></div></div>
+    <div class="mission"><div class="ico">🚄</div><div><b>จองรถไฟ 3 ขบวน</b>
+      <p>คุนหมิง → แชงกรีล่า (6 ธ.ค.) · แชงกรีล่า → ลี่เจียง (7 ธ.ค.) · ลี่เจียง → คุนหมิง (9 ธ.ค.) จองบน Trip.com หรือแอป 12306 ใช้พาสปอร์ตจอง และใช้เล่มเดิมสแกนเข้าสถานี</p></div></div>
+    <div class="mission"><div class="ico">💳</div><div><b>ตั้งค่า Alipay ให้เสร็จ</b>
+      <p>ผูกบัตร Visa หรือ Master ของไทย ยืนยันตัวตนด้วยพาสปอร์ต แล้วลองจ่ายเงินดูสักรอบ ที่จีนแทบทุกร้านรับแต่สแกนจ่าย</p></div></div>
+    <div class="mission"><div class="ico">📶</div><div><b>eSIM หรือโรมมิ่ง</b>
+      <p>LINE, IG, Google และ FB ใช้ผ่าน Wi-Fi หรือซิมจีนไม่ได้ ใช้ eSIM ต่างประเทศหรือโรมมิ่งจากไทยจะใช้ได้ปกติ</p></div></div>
+    <div class="mission"><div class="ico">🔋</div><div><b>พาวเวอร์แบงก์ต้องมีเครื่องหมาย 3C</b>
+      <p>ถ้าบินภายในจีน พาวเวอร์แบงก์ที่ไม่มีเครื่องหมาย 3C จะถูกยึด ไฟลต์ไป-กลับของเราเป็น China Eastern (สายการบินจีน) ใช้อันที่มี 3C ไปเลยชัวร์สุด และต้องถือขึ้นเครื่อง ห้ามโหลด</p></div></div>
+    <div class="mission"><div class="ico">🈯</div><div><b>โหลดภาษาจีนแบบออฟไลน์</b>
+      <p>ใช้ Apple Translate (โหลดภาษาจีนกลางไว้) หรือ Baidu Translate ส่วนไฟล์คู่มือนี้กด “ดาวน์โหลดเดี๋ยวนี้” ในแอป Files ไว้ด้วย</p></div></div>
+  </div>
+</section>
+
+<!-- ========== ROUTE ========== -->
+<section id="route">
+  <h2 class="h2 fun">🎢 รถไฟเหาะความสูง</h2>
+  <p class="lead">ความสูงขึ้นลงยังกับรถไฟเหาะ วันที่ 3 จะขึ้นทีเดียว 1,400 เมตร วันที่ 5 คือบอสใหญ่</p>
+  <div class="card">
+    <div class="coaster" role="img" aria-label="ความสูงแต่ละวัน: คุนหมิง 1,890 เมตร, แชงกรีล่า 3,300 เมตร, ลี่เจียง 2,400 เมตร, เขาหิมะมังกรหยก 4,680 เมตร">
+      <div class="bar" style="--h:40%;--c:var(--mint)"><span class="m">1,890</span><span class="e">🌸</span></div>
+      <div class="bar" style="--h:40%;--c:var(--mint)"><span class="m">1,890</span><span class="e">🪨</span></div>
+      <div class="bar" style="--h:70%;--c:var(--lav)"><span class="m">3,300</span><span class="e">🛕</span></div>
+      <div class="bar" style="--h:51%;--c:var(--orange)"><span class="m">2,400</span><span class="e">🏮</span></div>
+      <div class="bar" style="--h:100%;--c:var(--sky)"><span class="m">4,680</span><span class="e">🐉</span></div>
+      <div class="bar" style="--h:40%;--c:var(--mint)"><span class="m">1,890</span><span class="e">🍄</span></div>
+      <div class="bar" style="--h:40%;--c:var(--pink)"><span class="m">1,890</span><span class="e">✈️</span></div>
+    </div>
+    <div class="coaster-x">
+      <div>D1<small>4 ธ.ค.</small></div><div>D2<small>5 ธ.ค.</small></div><div>D3<small>6 ธ.ค.</small></div><div>D4<small>7 ธ.ค.</small></div><div>D5<small>8 ธ.ค.</small></div><div>D6<small>9 ธ.ค.</small></div><div>D7<small>10 ธ.ค.</small></div>
+    </div>
+    <p class="legend">หน่วยเป็นเมตรจากระดับน้ำทะเล · D5 คือยอดชมวิวบนเขา แต่คืนนั้นกลับลงไปนอนที่ลี่เจียง (2,400 m)</p>
+  </div>
+
+  <div class="wx">
+    <div class="w" data-city="kmg" style="--c:var(--mint)"><div class="e">☀️</div><b>คุนหมิง</b><div class="t fun">4 ~ 17°C</div><p>แดดใส อากาศแห้ง กลางวันสบาย แต่กลางคืนเย็น</p></div>
+    <div class="w" data-city="sgl" style="--c:var(--lav)"><div class="e">🥶</div><b>แชงกรีล่า</b><div class="t fun">-10 ~ 7°C</div><p>หนาวสุดของทริป ลมแรง ต้องใส่จัดเต็ม</p></div>
+    <div class="w" data-city="lj" style="--c:var(--orange)"><div class="e">🌤️</div><b>ลี่เจียง</b><div class="t fun">0 ~ 15°C</div><p>กลางวันเดินชิลได้ แต่กลางคืนเกือบติดลบ</p></div>
+    <div class="w" data-city="yl" style="--c:var(--sky)"><div class="e">🏔️</div><b>บนเขาหิมะ</b><div class="t fun">-15 ~ -5°C</div><p>ลมแรงและแดดแรงมาก ต้องใส่แว่นกันแดด</p></div>
+  </div>
+  <p class="note" id="wx-note">อุณหภูมิเป็นค่าเฉลี่ยของเดือนธันวาคม ก่อนไปเช็กพยากรณ์อากาศอีกที (เปิดในแอปตอนมีเน็ต จะโชว์พยากรณ์จริงรายวันให้เอง)</p>
+</section>
+
+<!-- ========== PLAN ========== -->
+<section id="plan">
+  <h2 class="h2 fun">🗓️ แผนรายวัน</h2>
+  <p class="lead">เวลาในแผนเป็นเวลาประมาณ ปรับตามไฟลต์และตั๋วรถไฟที่จองได้จริง</p>
+
+  <article class="card day" id="d1" data-date="2026-12-04" style="--c:var(--mint)">
+    <div class="day-head">
+      <div class="dnum"><b class="fun">01</b><span>4 DEC</span></div>
+      <div><h3 class="fun">คุนหมิง ถึงแล้วจ้า 🌸<span class="today-badge">วันนี้!</span></h3><p>ศุกร์ · 昆明 · 1,890 m</p><span class="vibe">เมืองแห่งฤดูใบไม้ผลิ</span></div>
+    </div>
+    <div class="day-body">
+      <ol class="tl">
+        <li><span class="when">12:00</span><b>ถึงสุวรรณภูมิ 🇹🇭</b><p>ไฟลต์ต่างประเทศ ไปถึงก่อนบิน 3 ชม. (เวลาไทย)</p></li>
+        <li><span class="when">15:05</span><b>✈️ MU6088 ออกจากสุวรรณภูมิ</b><p>China Eastern บิน 2 ชม. 25 นาที ขึ้นเครื่องแล้วตั้งนาฬิกาเป็นเวลาจีน (เร็วกว่าไทย 1 ชม.)</p></li>
+        <li><span class="when">18:30</span><b>ถึงสนามบินฉางสุ่ย คุนหมิง</b><span class="zh">昆明长水国际机场</span><p>ผ่าน ตม. รับกระเป๋า เผื่อ ~1 ชม. แล้วเข้าเมืองด้วยรถไฟใต้ดินสาย 6 (~40–60 นาที) หรือเรียก Didi</p></li>
+        <li><span class="when">~20:30</span><b>เช็กอินและเปิดระบบ</b><p>ลองสแกนจ่ายค่าน้ำสักขวดด้วย Alipay เพื่อเช็กว่าใช้ได้จริง</p></li>
+        <li><span class="when">ค่ำ</span><b>มื้อดึกใกล้ที่พัก หรือถนนหนานเฉียง</b><span class="zh">南强街</span><p>ถนนคนเดินมีของกินเพียบ ถ้าเหนื่อยกินใกล้ที่พักแล้วนอนเลย พรุ่งนี้มีป่าหินรออยู่</p></li>
+      </ol>
+      <div class="extras">
+        <div class="box"><h4>🍜 ต้องกิน</h4><ul><li>ก๋วยเตี๋ยวข้ามสะพาน <span class="zh">过桥米线</span></li><li>ไก่ตุ๋นหม้อไอน้ำ <span class="zh">汽锅鸡</span></li></ul></div>
+        <div class="box"><h4>🐦 ทะเลสาบเขียวย้ายวัน</h4>ถึงค่ำแล้วนกนางนวลกลับรังหมด ไปให้อาหารนกที่สวนทะเลสาบเขียว <span class="zh">翠湖公园</span> ตอนเย็น D6 หรือเช้า D7 แทน</div>
+      </div>
+      <p class="sleep">🛏️ นอนคุนหมิง</p>
+    </div>
+  </article>
+
+  <article class="card day" id="d2" data-date="2026-12-05" style="--c:var(--lime)">
+    <div class="day-head">
+      <div class="dnum"><b class="fun">02</b><span>5 DEC</span></div>
+      <div><h3 class="fun">ป่าหินโลกอื่น 🪨<span class="today-badge">วันนี้!</span></h3><p>เสาร์ · 昆明 · 1,890 m</p><span class="vibe">เหมือนหลุดไปอยู่อีกดาว</span></div>
+    </div>
+    <div class="day-body">
+      <ol class="tl">
+        <li><span class="when">เช้า</span><b>ป่าหินสือหลิน</b><span class="zh">石林风景区</span><p>นั่งรถไฟความเร็วสูงจากสถานี 昆明南 ไปลงสถานี 石林西 (~30 นาที) แล้วต่อรถบัส หรือเรียก Didi ไปเลย (~1.5 ชม.) เผื่อเวลาเดินในสวน 3–4 ชม.</p></li>
+        <li><span class="when">เย็น</span><b>เขื่อนไห่เกิ่ง ริมทะเลสาบเตียนฉือ</b><span class="zh">海埂大坝</span><p>มีนกนางนวลเป็นพันตัว และพระอาทิตย์ตกสวยมาก เป็นมุมถ่ายรูปที่ห้ามพลาด 📸</p></li>
+        <li><span class="when">ค่ำ</span><b>ตลาดดอกไม้โต่วหนาน</b><span class="zh">斗南花卉市场</span><p>ตลาดดอกไม้ใหญ่สุดในเอเชีย กุหลาบช่อใหญ่ราคาไม่กี่หยวน 💐</p></li>
+      </ol>
+      <div class="extras">
+        <div class="box"><h4>🍰 ต้องกิน</h4><ul><li>ขนมเปี๊ยะดอกกุหลาบ <span class="zh">鲜花饼</span></li><li>ชีสย่างแผ่น <span class="zh">烤乳扇</span></li></ul></div>
+        <div class="box"><h4>🎒 คืนนี้</h4>แพ็กชุดกันหนาวไว้บนสุดของกระเป๋า เพราะพรุ่งนี้ขึ้นที่สูงแล้ว</div>
+      </div>
+      <p class="sleep">🛏️ นอนคุนหมิง</p>
+    </div>
+  </article>
+
+  <article class="card day" id="d3" data-date="2026-12-06" style="--c:var(--lav)">
+    <div class="day-head">
+      <div class="dnum"><b class="fun">03</b><span>6 DEC</span></div>
+      <div><h3 class="fun">ขึ้นสวรรค์บนดิน 🛕<span class="today-badge">วันนี้!</span></h3><p>อาทิตย์ · 香格里拉 · 3,300 m</p><span class="vibe">ทิเบตน้อย หนาวจนลืมโลก</span></div>
+    </div>
+    <div class="day-body">
+      <ol class="tl">
+        <li><span class="when">เช้า</span><b>รถไฟคุนหมิง → แชงกรีล่า</b><span class="zh">昆明 → 香格里拉站</span><p>มีขบวนตรง ใช้เวลา ~4.5–5.5 ชม. ดูในตั๋วให้ดีว่าออกจากสถานี 昆明站 หรือ 昆明南站 (ถ้าเลือกบินจะใช้เวลา ~1 ชม.)</p></li>
+        <li><span class="when">บ่าย</span><b>วัดซงจ้านหลิน “โปตาลาน้อย”</b><span class="zh">噶丹·松赞林寺</span><p>วัดทิเบตหลังใหญ่บนเนินเขา แสงช่วงบ่ายถ่ายรูปออกมาสวยมาก</p></li>
+        <li><span class="when">เย็น</span><b>เมืองเก่าตู๋เค่อจง + กงล้อมนต์ยักษ์</b><span class="zh">独克宗古城 · 龟山公园大转经筒</span><p>กงล้อมนต์ใหญ่ที่สุดในโลก ต้องช่วยกันหลายคนถึงจะหมุนไหว พอเปิดไฟตอนค่ำจะสวยมาก ✨</p></li>
+      </ol>
+      <div class="extras">
+        <div class="box"><h4>🍲 ต้องกิน</h4><ul><li>หม้อไฟเนื้อจามรี <span class="zh">牦牛肉火锅</span></li><li>ชาเนยทิเบต <span class="zh">酥油茶</span></li></ul></div>
+        <div class="box warn"><h4>⚠️ วันนี้ความสูงพุ่งขึ้นทีเดียว</h4>เดินช้าๆ ห้ามวิ่ง งดเหล้า ดื่มน้ำเยอะๆ คืนแรกอย่าอาบน้ำร้อนนาน กลางคืนจะหนาวถึง -10°C</div>
+      </div>
+      <p class="sleep">🛏️ นอนแชงกรีล่า</p>
+    </div>
+  </article>
+
+  <article class="card day" id="d4" data-date="2026-12-07" style="--c:var(--orange)">
+    <div class="day-head">
+      <div class="dnum"><b class="fun">04</b><span>7 DEC</span></div>
+      <div><h3 class="fun">เมืองเก่าโคมแดง 🏮<span class="today-badge">วันนี้!</span></h3><p>จันทร์ · 香格里拉 → 丽江 · 2,400 m</p><span class="vibe">คลองใส ไฟแดง ร้านน่ารัก</span></div>
+    </div>
+    <div class="day-body">
+      <ol class="tl">
+        <li><span class="when">เช้า</span><b>ทะเลสาบนาพา</b><span class="zh">纳帕海</span><p>หน้าหนาวจะมีนกกระเรียนคอดำมาอาศัยอยู่ ถ้าเมื่อวานไปวัดซงจ้านหลินไม่ทัน ไปตอนเช้านี้แทนก็ได้</p></li>
+        <li><span class="when">เที่ยง</span><b>รถไฟแชงกรีล่า → ลี่เจียง</b><span class="zh">香格里拉站 → 丽江站</span><p>ใช้เวลา ~1.5 ชม.</p></li>
+        <li><span class="when">บ่าย</span><b>เมืองเก่าลี่เจียง + จวนตระกูลมู่</b><span class="zh">丽江古城 · 木府</span><p>เดินเล่นตามตรอกริมคลอง ร้านน่ารักเยอะมาก</p></li>
+        <li><span class="when">เย็น</span><b>หอว่านกู่ บนเขาสิงโต</b><span class="zh">狮子山 万古楼</span><p>จุดชมพระอาทิตย์ตก มองเห็นหลังคาทั้งเมืองและเขาหิมะ 🌅</p></li>
+        <li><span class="when">ค่ำ</span><b>ลานซื่อฟาง</b><span class="zh">四方街</span><p>เปิดไฟโคมแดงทั้งเมือง มีบาร์และดนตรีสดริมคลอง</p></li>
+      </ol>
+      <div class="extras">
+        <div class="box"><h4>🥘 ต้องกิน</h4><ul><li>แป้งทอดนาซี <span class="zh">纳西粑粑</span></li><li>หม้อไฟซี่โครงรมควัน <span class="zh">腊排骨火锅</span></li><li>วุ้นถั่วเย็น <span class="zh">鸡豆凉粉</span></li></ul></div>
+        <div class="box"><h4>😴 คืนนี้</h4>นอนเร็ว เพราะพรุ่งนี้ต้องตื่นตี 5 ไปสู้บอส ส่วนค่าบำรุงเมืองเก่า ¥50 อาจโดนเรียกเก็บตอนเข้าสถานที่</div>
+      </div>
+      <p class="sleep">🛏️ นอนลี่เจียง</p>
+    </div>
+  </article>
+
+  <article class="card day" id="d5" data-date="2026-12-08" style="--c:var(--sky)">
+    <div class="day-head">
+      <div class="dnum"><b class="fun">05</b><span>8 DEC</span></div>
+      <div><h3 class="fun">บอสใหญ่ มังกรหยก 🐉<span class="today-badge">วันนี้!</span></h3><p>อังคาร · 玉龙雪山 · 4,506–4,680 m</p><span class="vibe">ไฮไลต์ของทริป</span></div>
+    </div>
+    <div class="day-body">
+      <ol class="tl">
+        <li><span class="when">06:00</span><b>ออกจากที่พัก</b><span class="zh">玉龙雪山游客中心 (甘海子)</span><p>นั่ง Didi หรือทัวร์ ~40 นาที ไปให้ถึงก่อน 8 โมง เพราะคิวยาวมาก</p></li>
+        <li><span class="when">ก่อนขึ้น</span><b>เช่าเสื้อขนเป็ด + เตรียมออกซิเจน</b><p>ออกซิเจนกระป๋องซื้อจากร้านในเมืองจะถูกกว่าบนเขา แนะนำคนละ 1–2 กระป๋อง</p></li>
+        <li><span class="when">สาย</span><b>กระเช้าใหญ่ขึ้นอุทยานธารน้ำแข็ง</b><span class="zh">冰川公园索道 · 4,506 m</span><p>จากสถานีบนเดินบันไดต่อไปถึงจุด 4,680 m ค่อยๆ เดิน พักบ่อยๆ แล้วสูดออกซิเจนไปด้วย 🫁</p></li>
+        <li><span class="when">บ่าย</span><b>หุบเขาพระจันทร์สีน้ำเงิน</b><span class="zh">蓝月谷</span><p>น้ำสีฟ้าเหมือนนมผสมสีฟ้า ถ่ายรูปออกมาเหมือนแต่งสี 💙</p></li>
+        <li><span class="when">เลือกได้</span><b>โชว์ Impression Lijiang</b><span class="zh">印象丽江</span><p>โชว์กลางแจ้งของจางอี้โหมว ฉากหลังเป็นเขาหิมะ แสดงตอนกลางวัน</p></li>
+        <li><span class="when">ค่ำ</span><b>เมืองเก่าซู่เหอ (ถ้ายังไหว)</b><span class="zh">束河古镇</span><p>ชิลกว่าและคนน้อยกว่าเมืองเก่าลี่เจียง ถ้าเหนื่อยก็นอนพักเลย</p></li>
+      </ol>
+      <div class="extras">
+        <div class="box warn"><h4>🅱️ แผนสำรอง</h4>ถ้ากระเช้าใหญ่เต็มหรือปิดเพราะลมแรง ให้ไปกระเช้าทุ่งสน <span class="zh">云杉坪</span> (3,240 m) แทน ส่วนกระเช้าทุ่งจามรี <span class="zh">牦牛坪</span> ปิดปรับปรุงยาวถึงราวปี 2028 เช้าวันนั้นให้เช็ก Weibo ทางการ 「丽江玉龙雪山YLXS」 ก่อนว่ากระเช้าเปิดไหม</div>
+        <div class="box"><h4>🧤 ใส่อะไรดี</h4>ฮีทเทคใส่ 2 ชั้น ทับด้วยเสื้อขนเป็ด ใส่ถุงมือทัชสกรีน แว่นกันแดด และทากันแดด SPF50 เพราะหิมะสะท้อนแดดแรงมาก</div>
+      </div>
+      <p class="sleep">🛏️ นอนลี่เจียง</p>
+    </div>
+  </article>
+
+  <article class="card day" id="d6" data-date="2026-12-09" style="--c:var(--mint)">
+    <div class="day-head">
+      <div class="dnum"><b class="fun">06</b><span>9 DEC</span></div>
+      <div><h3 class="fun">บ๊ายบายภูเขา 👋<span class="today-badge">วันนี้!</span></h3><p>พุธ · 丽江 → 昆明 · 1,890 m</p><span class="vibe">ช้อปของฝาก + หม้อไฟเห็ด</span></div>
+    </div>
+    <div class="day-body">
+      <ol class="tl">
+        <li><span class="when">เช้า</span><b>สวนสระมังกรดำ</b><span class="zh">黑龙潭公园</span><p>ถ่ายรูปเขาหิมะสะท้อนน้ำได้สวยที่สุดตอนเช้าที่ฟ้าใส 📸</p></li>
+        <li><span class="when">สาย</span><b>รถไฟลี่เจียง → คุนหมิง</b><span class="zh">丽江站 → 昆明</span><p>ใช้เวลา ~3–3.5 ชม.</p></li>
+        <li><span class="when">เย็น</span><b>สวนทะเลสาบเขียว (ถ้าถึงทัน)</b><span class="zh">翠湖公园</span><p>หน้าหนาวนกนางนวลจากไซบีเรียมาเป็นพันตัว ซื้อขนมปังโยนให้นกแล้วถ่ายรูปได้เลย 🐦 ไปก่อนฟ้ามืด</p></li>
+        <li><span class="when">ค่ำ</span><b>ช้อปของฝาก แถวหนานผิงเจีย</b><span class="zh">南屏街 · 昆明老街</span><p>ชาผู่เอ๋อ กาแฟยูนนาน ขนมเปี๊ยะดอกไม้ เห็ดแห้ง เดินจากทะเลสาบเขียวไม่ไกล</p></li>
+      </ol>
+      <div class="extras">
+        <div class="box"><h4>🍄 ต้องกิน</h4>หม้อไฟเห็ดยูนนาน <span class="zh">菌子火锅</span> ต้องต้มให้ครบเวลาตามที่ร้านบอก ห้ามคีบกินก่อนสุก จริงจังนะ!</div>
+      </div>
+      <p class="sleep">🛏️ นอนคุนหมิง</p>
+    </div>
+  </article>
+
+  <article class="card day" id="d7" data-date="2026-12-10" style="--c:var(--pink)">
+    <div class="day-head">
+      <div class="dnum"><b class="fun">07</b><span>10 DEC</span></div>
+      <div><h3 class="fun">กลับบ้านพร้อมใจฟู 🧳<span class="today-badge">วันนี้!</span></h3><p>พฤหัส · 昆明 → 🇹🇭</p><span class="vibe">ไม่อยากกลับเลย 🥹</span></div>
+    </div>
+    <div class="day-body">
+      <ol class="tl">
+        <li><span class="when">07:30</span><b>ให้อาหารนกนางนวลรอบสุดท้าย</b><span class="zh">翠湖公园</span><p>เฉพาะถ้าที่พักอยู่ใกล้ และเมื่อวานไปไม่ทัน ไม่งั้นกินข้าวเช้าแล้วแพ็กกระเป๋าชิลๆ</p></li>
+        <li><span class="when">09:15</span><b>ออกจากที่พักไปสนามบิน</b><span class="zh">昆明长水国际机场</span><p>Didi หรือรถไฟใต้ดินสาย 6 (~40–60 นาที)</p></li>
+        <li><span class="when">10:20</span><b>ถึงสนามบิน เช็กอิน + ผ่าน ตม.</b><p>ก่อนบิน 3 ชม. อย่างช้าสุดไม่เกิน 11:00</p></li>
+        <li><span class="when">13:20</span><b>✈️ MU741 คุนหมิง → สุวรรณภูมิ</b><p>China Eastern ถึงไทย 14:55 (เวลาไทย) 🏠</p></li>
+      </ol>
+      <div class="extras">
+        <div class="box"><h4>✅ ก่อนออกจากโรงแรม</h4>เช็กพาสปอร์ต สายชาร์จ และของฝาก ส่วนพาวเวอร์แบงก์ต้องถือขึ้นเครื่อง ห้ามโหลดใต้เครื่อง</div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ========== TAXI ========== -->
+<section id="taxi">
+  <h2 class="h2 fun">🚕 การ์ดโชว์คนขับ</h2>
+  <p class="lead">ไม่ต้องพูดจีน แค่ยื่นจอให้คนขับดูแล้วบอกว่า “ซือฟู่ ไปที่นี่” ก็พอ</p>
+  <p class="hint">👆 แตะการ์ดเพื่อขยายเต็มจอ (ถ้าเปิดในแอปที่รัน JavaScript ไม่ได้ ตัวหนังสือก็ใหญ่พอให้อ่านอยู่แล้ว)</p>
+  <div class="taxi-grid">
+    <button class="taxi" data-city="kmg" style="--c:var(--pink)"><span class="th"><span>✈️ สนามบินคุนหมิง</span><span>D1 · D7</span></span><span class="cn zh">昆明长水国际机场</span><span class="py">Kūnmíng Chángshuǐ Guójì Jīchǎng</span></button>
+    <button class="taxi" data-city="kmg" style="--c:var(--sky)"><span class="th"><span>🚄 สถานีรถไฟคุนหมิง</span><span>ดูในตั๋ว!</span></span><span class="cn zh">昆明站</span><span class="py">Kūnmíng Zhàn</span></button>
+    <button class="taxi" data-city="kmg" style="--c:var(--sky)"><span class="th"><span>🚄 สถานีคุนหมิงใต้</span><span>ดูในตั๋ว!</span></span><span class="cn zh">昆明南站</span><span class="py">Kūnmíng Nán Zhàn</span></button>
+    <button class="taxi" data-city="kmg" style="--c:var(--mint)"><span class="th"><span>🐦 สวนทะเลสาบเขียว</span><span>D1 · D7</span></span><span class="cn zh">翠湖公园</span><span class="py">Cuìhú Gōngyuán</span></button>
+    <button class="taxi" data-city="kmg" style="--c:var(--lime)"><span class="th"><span>🪨 ป่าหินสือหลิน</span><span>D2</span></span><span class="cn zh">石林风景区</span><span class="py">Shílín Fēngjǐngqū</span></button>
+    <button class="taxi" data-city="kmg" style="--c:var(--lime)"><span class="th"><span>🌅 เขื่อนไห่เกิ่ง</span><span>D2</span></span><span class="cn zh">海埂大坝</span><span class="py">Hǎigěng Dàbà</span></button>
+    <button class="taxi" data-city="kmg" style="--c:var(--lime)"><span class="th"><span>💐 ตลาดดอกไม้โต่วหนาน</span><span>D2</span></span><span class="cn zh">斗南花卉市场</span><span class="py">Dǒunán Huāhuì Shìchǎng</span></button>
+    <button class="taxi" data-city="sgl" style="--c:var(--lav)"><span class="th"><span>🚄 สถานีแชงกรีล่า</span><span>D3 · D4</span></span><span class="cn zh">香格里拉站</span><span class="py">Xiānggélǐlā Zhàn</span></button>
+    <button class="taxi" data-city="sgl" style="--c:var(--lav)"><span class="th"><span>🛕 วัดซงจ้านหลิน</span><span>D3</span></span><span class="cn zh">噶丹·松赞林寺</span><span class="py">Gádān Sōngzànlín Sì</span></button>
+    <button class="taxi" data-city="sgl" style="--c:var(--lav)"><span class="th"><span>☸️ เมืองเก่าตู๋เค่อจง</span><span>D3</span></span><span class="cn zh">独克宗古城</span><span class="py">Dúkèzōng Gǔchéng</span></button>
+    <button class="taxi" data-city="sgl" style="--c:var(--lav)"><span class="th"><span>🦢 ทะเลสาบนาพา</span><span>D4</span></span><span class="cn zh">纳帕海</span><span class="py">Nàpà Hǎi</span></button>
+    <button class="taxi" data-city="lj" style="--c:var(--orange)"><span class="th"><span>🚄 สถานีลี่เจียง</span><span>D4 · D6</span></span><span class="cn zh">丽江站</span><span class="py">Lìjiāng Zhàn</span></button>
+    <button class="taxi" data-city="lj" style="--c:var(--orange)"><span class="th"><span>🏮 เมืองเก่าลี่เจียง</span><span>D4</span></span><span class="cn zh">丽江古城 四方街</span><span class="py">Lìjiāng Gǔchéng Sìfāng Jiē</span></button>
+    <button class="taxi" data-city="lj yl" style="--c:var(--sky)"><span class="th"><span>🐉 ศูนย์นักท่องเที่ยวเขาหิมะ</span><span>D5</span></span><span class="cn zh">玉龙雪山游客中心</span><span class="py">Yùlóng Xuěshān Yóukè Zhōngxīn</span></button>
+    <button class="taxi" data-city="lj" style="--c:var(--orange)"><span class="th"><span>🍃 เมืองเก่าซู่เหอ</span><span>D5</span></span><span class="cn zh">束河古镇</span><span class="py">Shùhé Gǔzhèn</span></button>
+    <button class="taxi" data-city="lj" style="--c:var(--mint)"><span class="th"><span>🪞 สวนสระมังกรดำ</span><span>D6</span></span><span class="cn zh">黑龙潭公园</span><span class="py">Hēilóngtán Gōngyuán</span></button>
+    <button class="taxi" data-city="kmg" style="--c:#ffffff"><span class="th"><span>🇹🇭 สถานกงสุลใหญ่ไทย คุนหมิง</span><span>ฉุกเฉิน</span></span><span class="cn zh">泰国驻昆明总领事馆</span><span class="addr zh">东风西路 顺城双塔 东塔18楼</span></button>
+  </div>
+</section>
+
+<!-- ========== TALK ========== -->
+<section id="talk">
+  <h2 class="h2 fun">🗣️ ภาษาจีนเอาตัวรอด</h2>
+  <p class="lead">คำอ่านเป็นภาษาไทยเพื่อให้อ่านง่าย พูดไม่ชัดก็ไม่เป็นไร ยื่นจอให้อีกฝ่ายอ่านเลยก็ได้</p>
+  <div class="phr">
+    <div class="p" style="--c:var(--sun)"><span class="th">สวัสดี</span><span class="zh">你好</span><span class="kk">หนี่ห่าว</span><span class="py">nǐ hǎo</span></div>
+    <div class="p" style="--c:var(--sun)"><span class="th">ขอบคุณ</span><span class="zh">谢谢</span><span class="kk">เซี่ยเซีย</span><span class="py">xièxie</span></div>
+    <div class="p" style="--c:var(--pink)"><span class="th">เท่าไหร่?</span><span class="zh">多少钱?</span><span class="kk">ตัวเซ่า เฉียน</span><span class="py">duōshao qián</span></div>
+    <div class="p" style="--c:var(--pink)"><span class="th">ลดหน่อยได้ไหม</span><span class="zh">便宜一点吧</span><span class="kk">เพียนอี๋ อี้เตี่ยน ปะ</span><span class="py">piányi yìdiǎn ba</span></div>
+    <div class="p" style="--c:var(--orange)"><span class="th">ไม่เอาเผ็ด</span><span class="zh">不要辣</span><span class="kk">ปู๋เย่า ล่า</span><span class="py">bú yào là</span></div>
+    <div class="p" style="--c:var(--orange)"><span class="th">เผ็ดนิดเดียว</span><span class="zh">微辣</span><span class="kk">เวย ล่า</span><span class="py">wēi là</span></div>
+    <div class="p" style="--c:var(--lime)"><span class="th">ไม่ใส่ผักชี</span><span class="zh">不要香菜</span><span class="kk">ปู๋เย่า เซียงไช่</span><span class="py">bú yào xiāngcài</span></div>
+    <div class="p" style="--c:var(--lime)"><span class="th">อร่อย!</span><span class="zh">好吃!</span><span class="kk">ห่าวชือ</span><span class="py">hǎochī</span></div>
+    <div class="p" style="--c:var(--sky)"><span class="th">ห้องน้ำอยู่ไหน</span><span class="zh">洗手间在哪里?</span><span class="kk">สี่โส่วเจียน ไจ้หนาหลี่</span><span class="py">xǐshǒujiān zài nǎlǐ</span></div>
+    <div class="p" style="--c:var(--sky)"><span class="th">เช็กบิล</span><span class="zh">买单</span><span class="kk">ม่ายตาน</span><span class="py">mǎidān</span></div>
+    <div class="p" style="--c:var(--lav)"><span class="th">จ่าย Alipay ได้ไหม</span><span class="zh">可以用支付宝吗?</span><span class="kk">เข่ออี่ ย่ง จือฟู่เป่า มะ</span><span class="py">kěyǐ yòng Zhīfùbǎo ma</span></div>
+    <div class="p" style="--c:var(--lav)"><span class="th">ฉันสแกนจ่ายนะ</span><span class="zh">我扫你</span><span class="kk">หว่อ ส่าว หนี่</span><span class="py">wǒ sǎo nǐ</span></div>
+    <div class="p" style="--c:var(--mint)"><span class="th">พาไปที่นี่หน่อย</span><span class="zh">请带我去这里</span><span class="kk">ฉิ่ง ไต้หว่อ ชวี่ เจ้อหลี่</span><span class="py">qǐng dài wǒ qù zhèlǐ</span></div>
+    <div class="p" style="--c:var(--mint)"><span class="th">ขอน้ำร้อน</span><span class="zh">我要热水</span><span class="kk">หว่อเย่า เร่อสุ่ย</span><span class="py">wǒ yào rè shuǐ</span></div>
+    <div class="p" style="--c:var(--sun)"><span class="th">ถ่ายรูปได้ไหม</span><span class="zh">可以拍照吗?</span><span class="kk">เข่ออี่ ไพเจ้า มะ</span><span class="py">kěyǐ pāizhào ma</span></div>
+    <div class="p" style="--c:var(--sun)"><span class="th">ฟังไม่เข้าใจ</span><span class="zh">听不懂</span><span class="kk">ทิง ปู้ต่ง</span><span class="py">tīng bu dǒng</span></div>
+    <div class="p" style="--c:var(--pink)"><span class="th">ฉันเป็นคนไทย</span><span class="zh">我是泰国人</span><span class="kk">หว่อซื่อ ไท่กั๋วเหริน</span><span class="py">wǒ shì Tàiguó rén</span></div>
+    <div class="p" style="--c:var(--pink)"><span class="th">ฉันแพ้ความสูง</span><span class="zh">我有高原反应</span><span class="kk">หว่อโหย่ว เกาหยวน ฝ่านอิ้ง</span><span class="py">wǒ yǒu gāoyuán fǎnyìng</span></div>
+    <div class="p" style="--c:#ffb3b3"><span class="th">ไปโรงพยาบาล</span><span class="zh">去医院</span><span class="kk">ชวี่ อีเยวี่ยน</span><span class="py">qù yīyuàn</span></div>
+    <div class="p" style="--c:#ffb3b3"><span class="th">ช่วยด้วย!</span><span class="zh">救命!</span><span class="kk">จิ้วมิ่ง</span><span class="py">jiùmìng</span></div>
+  </div>
+</section>
+
+<!-- ========== APPS ========== -->
+<section id="apps">
+  <h2 class="h2 fun">📱 แอปที่ต้องมี</h2>
+  <p class="lead">ที่จีนชีวิตอยู่ในมือถือ ไม่มีแอปพวกนี้เดินทางลำบากมาก</p>
+  <div class="apps">
+    <div class="app"><div class="ic" style="--c:var(--sky)">💙</div><div><b>Alipay <span class="zh">支付宝</span></b><p>ใช้จ่ายเงินแทบทุกที่ มีเมนูเรียก Didi และแปลภาษาในตัว แค่ผูกบัตรไทยก็ใช้ได้</p></div></div>
+    <div class="app"><div class="ic" style="--c:var(--lime)">💬</div><div><b>WeChat <span class="zh">微信</span></b><p>ใช้จ่ายเงินได้อีกทาง และมีมินิโปรแกรมไว้จองตั๋วสถานที่ท่องเที่ยว</p></div></div>
+    <div class="app"><div class="ic" style="--c:var(--mint)">🗺️</div><div><b>Amap <span class="zh">高德地图</span></b><p>แผนที่ที่คนจีนใช้ เพราะ Google Maps ในจีนแม่นน้อยมาก ค้นหาด้วยชื่อจีนจากการ์ดด้านบนได้เลย</p></div></div>
+    <div class="app"><div class="ic" style="--c:var(--orange)">🚕</div><div><b>Didi <span class="zh">滴滴</span></b><p>เรียกรถเหมือน Grab มีเมนูภาษาอังกฤษ หรือจะเรียกผ่าน Alipay ก็ได้</p></div></div>
+    <div class="app"><div class="ic" style="--c:var(--lav)">🚄</div><div><b>Trip.com / 12306</b><p>ใช้ดูและจองตั๋วรถไฟ ตอนเข้าสถานีใช้พาสปอร์ตสแกนแทนตั๋ว</p></div></div>
+    <div class="app"><div class="ic" style="--c:var(--pink)">🈯</div><div><b>Apple Translate</b><p>โหลดภาษาจีนแบบออฟไลน์ไว้ ใช้กล้องส่องเมนูให้แปลได้ด้วย</p></div></div>
+  </div>
+  <p class="note">🛂 พาสปอร์ตไทยเข้าจีนได้ไม่ต้องขอวีซ่า อยู่ได้ครั้งละ 30 วัน · พาสปอร์ตต้องมีอายุเหลืออย่างน้อย 6 เดือน</p>
+</section>
+
+<!-- ========== PACK ========== -->
+<section id="pack">
+  <h2 class="h2 fun">🎒 ของต้องแพ็ก</h2>
+  <p class="lead">ติ๊กไปเรื่อยๆ ถ้าเปิดในเบราว์เซอร์ ระบบจะจำไว้ให้ว่าติ๊กอะไรไปแล้ว</p>
+  <div class="progress" id="prog" hidden><span id="pc">0/0</span><div class="rail"><div class="fill" id="pf"></div></div><span>🧳</span></div>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox" data-k="passport"><span>🛂 พาสปอร์ต (อายุเหลือ ≥ 6 เดือน)</span></label></li>
+    <li><label><input type="checkbox" data-k="esim"><span>📶 eSIM / แพ็กโรมมิ่ง</span></label></li>
+    <li><label><input type="checkbox" data-k="alipay"><span>💳 Alipay ผูกบัตรแล้ว และลองจ่ายแล้ว</span></label></li>
+    <li><label><input type="checkbox" data-k="cash"><span>💴 เงินสดหยวนติดตัวไว้นิดหน่อย</span></label></li>
+    <li><label><input type="checkbox" data-k="down"><span>🧥 เสื้อขนเป็ด / เสื้อกันลมหนา</span></label></li>
+    <li><label><input type="checkbox" data-k="heat"><span>🩱 ฮีทเทค / ลองจอน 2–3 ชุด</span></label></li>
+    <li><label><input type="checkbox" data-k="hat"><span>🧣 หมวกไหมพรม ผ้าพันคอ</span></label></li>
+    <li><label><input type="checkbox" data-k="glove"><span>🧤 ถุงมือทัชสกรีน</span></label></li>
+    <li><label><input type="checkbox" data-k="sock"><span>🧦 ถุงเท้าหนา</span></label></li>
+    <li><label><input type="checkbox" data-k="shoe"><span>👟 รองเท้าพื้นกันลื่น</span></label></li>
+    <li><label><input type="checkbox" data-k="hot"><span>🔥 แผ่นแปะร้อน (ซื้อที่จีนก็ได้ <span class="zh">暖宝宝</span>)</span></label></li>
+    <li><label><input type="checkbox" data-k="lip"><span>💋 ลิปมัน + ครีมทาผิว (อากาศแห้งมาก)</span></label></li>
+    <li><label><input type="checkbox" data-k="sun"><span>🕶️ กันแดด SPF50 + แว่นกันแดด</span></label></li>
+    <li><label><input type="checkbox" data-k="med"><span>💊 ยาประจำตัว ยาแก้ปวด ยาแก้เมารถ</span></label></li>
+    <li><label><input type="checkbox" data-k="pb"><span>🔋 พาวเวอร์แบงก์ (มี 3C ถ้าบินในจีน)</span></label></li>
+    <li><label><input type="checkbox" data-k="plug"><span>🔌 หัวแปลงปลั๊ก (ปลั๊กไทยขาแบนส่วนใหญ่เสียบได้)</span></label></li>
+    <li><label><input type="checkbox" data-k="flask"><span>🫖 กระติกน้ำเก็บความร้อน</span></label></li>
+    <li><label><input type="checkbox" data-k="file"><span>📲 โหลดไฟล์คู่มือนี้ลงเครื่องแล้ว</span></label></li>
+  </ul>
+</section>
+
+<!-- ========== ALTITUDE ========== -->
+<section id="altitude">
+  <h2 class="h2 fun">🫁 คู่มือรอดจากแพ้ความสูง</h2>
+  <p class="lead">ทริปนี้ขึ้นที่สูงเกิน 3,000 m ตั้งแต่วันที่ 3 อ่านหน้านี้ไว้ก่อนนะ</p>
+  <div class="alt-grid">
+    <div class="alt" style="--c:var(--mint)"><h4>😌 อาการทั่วไป (ไม่ต้องตกใจ)</h4><ul><li>ปวดหัวเล็กน้อย</li><li>เหนื่อยง่าย หายใจหอบ</li><li>นอนไม่ค่อยหลับ</li><li>เบื่ออาหาร</li></ul></div>
+    <div class="alt" style="--c:var(--sun)"><h4>✅ วิธีรับมือ</h4><ul><li>เดินช้าๆ ห้ามวิ่งหรือกระโดดถ่ายรูป 😅</li><li>ดื่มน้ำอุ่นเยอะๆ</li><li>งดเหล้า และนอนให้พอ</li><li>บนเขาหิมะอยู่ไม่เกิน ~1 ชม.</li></ul></div>
+    <div class="alt" style="--c:#ffb3b3"><h4>🚨 อันตราย ต้องลงทันที</h4><ul><li>ปวดหัวรุนแรง กินยาแล้วไม่หาย</li><li>อาเจียนหลายรอบ</li><li>นั่งพักแล้วยังหายใจไม่ทัน</li><li>มึนงง เดินเซ → ลงไปที่ต่ำ + โทร 120</li></ul></div>
+    <div class="alt" style="--c:var(--lav)"><h4>💊 ก่อนไป</h4><ul><li>ถ้ามีโรคประจำตัว (หัวใจ ความดัน หอบหืด) ปรึกษาหมอก่อนไป</li><li>ถามหมอเรื่องยาป้องกันแพ้ความสูงได้</li><li>คนท้องถิ่นนิยมกินสมุนไพร <span class="zh">红景天</span> ล่วงหน้า</li></ul></div>
+  </div>
+</section>
+
+<!-- ========== MONEY ========== -->
+<section id="money">
+  <h2 class="h2 fun">💸 ค่าเข้าโดยประมาณ</h2>
+  <p class="lead">ราคาเปลี่ยนบ่อย ดูคร่าวๆ ไว้วางแผนงบ ยึดราคาตอนจองจริงเป็นหลัก</p>
+  <div class="card">
+    <table class="price">
+      <tr><td>🪨 ป่าหินสือหลิน + รถในสวน</td><td>~¥155</td></tr>
+      <tr><td>🛕 วัดซงจ้านหลิน</td><td>~¥75–115</td></tr>
+      <tr><td>🏮 ค่าบำรุงเมืองเก่าลี่เจียง</td><td>¥50</td></tr>
+      <tr><td>🏯 จวนตระกูลมู่</td><td>~¥40</td></tr>
+      <tr><td>🐉 ค่าเข้าเขาหิมะมังกรหยก</td><td>~¥60–100</td></tr>
+      <tr><td>🚡 กระเช้าใหญ่ (รวมรถรับส่งในเขา)</td><td>~¥120–180</td></tr>
+      <tr><td>💙 รถไฟฟ้าหุบเขาพระจันทร์สีน้ำเงิน</td><td>~¥50</td></tr>
+      <tr><td>🎭 โชว์ Impression Lijiang</td><td>~¥190+</td></tr>
+      <tr><td>🫁 ออกซิเจนกระป๋อง (ซื้อในเมือง)</td><td>~¥30–60</td></tr>
+      <tr><td>🧥 เช่าเสื้อขนเป็ดที่เขาหิมะ</td><td>~¥50</td></tr>
+    </table>
+    <p class="note">เว็บรีเซลล์บางเจ้าขายแพ็กเกจกระเช้าแต่ไม่รวมค่าเข้าเขา อ่านรายละเอียดให้ดีก่อนกดซื้อ</p>
+  </div>
+</section>
+
+<!-- ========== SOS ========== -->
+<section id="sos">
+  <h2 class="h2 fun">🆘 ฉุกเฉิน</h2>
+  <div class="sos">
+    <a href="tel:110" style="--c:var(--sky)"><b class="fun">110</b><span>ตำรวจ</span></a>
+    <a href="tel:120" style="--c:#ffb3b3"><b class="fun">120</b><span>รถพยาบาล</span></a>
+    <a href="tel:119" style="--c:var(--orange)"><b class="fun">119</b><span>ดับเพลิง</span></a>
+    <a href="tel:122" style="--c:var(--sun)"><b class="fun">122</b><span>อุบัติเหตุรถ</span></a>
+  </div>
+  <div class="card tape">
+    <b>🇹🇭 สถานกงสุลใหญ่ ณ นครคุนหมิง</b>
+    <p style="margin:4px 0 0">ชั้น 18 อาคารฝั่งตะวันออก Shuncheng Twin Towers ถนนตงเฟิงซี<br>
+    โทร <a href="tel:+8687163149296"><b>+86 871 6314 9296</b></a> · consular.kmg@mfa.go.th</p>
+    <p class="note">ถ้าทำพาสปอร์ตหายต้องติดต่อที่นี่ ถ่ายรูปพาสปอร์ตเก็บไว้ในเครื่องด้วย</p>
+  </div>
+
+  <h2 class="h2 fun" style="margin-top:26px">📌 ข้อมูลจองของเรา</h2>
+  <p class="lead">เวลาทั้งหมดเป็นเวลาท้องถิ่น (จีนเร็วกว่าไทย 1 ชม.) · ข้อมูลโรงแรมและรถไฟ ส่งมาได้เลย เดี๋ยวเติมให้พร้อมที่อยู่ภาษาจีนและการ์ดแท็กซี่</p>
+  <div class="ticket" style="--c:var(--pink)">
+    <div class="tk-top"><span>✈️ ขาไป · ศ. 4 ธ.ค.</span><span class="tk-no fun">MU6088</span></div>
+    <div class="tk-row">
+      <div><b class="fun">15:05</b><span>BKK</span><small>สุวรรณภูมิ</small></div>
+      <div class="tk-mid">2 ชม. 25 นาที<span>✈︎</span></div>
+      <div class="tk-end"><b class="fun">18:30</b><span>KMG</span><small>คุนหมิงฉางสุ่ย</small></div>
+    </div>
+    <div class="tk-foot">China Eastern · Boeing 737-800 · ชั้นประหยัด · ไปถึงสุวรรณภูมิ 12:00</div>
+  </div>
+  <div class="ticket" style="--c:var(--sky)">
+    <div class="tk-top"><span>🏠 ขากลับ · พฤ. 10 ธ.ค.</span><span class="tk-no fun">MU741</span></div>
+    <div class="tk-row">
+      <div><b class="fun">13:20</b><span>KMG</span><small>คุนหมิงฉางสุ่ย</small></div>
+      <div class="tk-mid">2 ชม. 35 นาที<span>✈︎</span></div>
+      <div class="tk-end"><b class="fun">14:55</b><span>BKK</span><small>สุวรรณภูมิ</small></div>
+    </div>
+    <div class="tk-foot">China Eastern · Boeing 737-800 · ชั้นประหยัด · ไปถึงสนามบินคุนหมิง 10:20</div>
+  </div>
+  <div class="todo-fill"><b>🏨 โรงแรมคุนหมิง (4–5 ธ.ค. · 9 ธ.ค.)</b><p>รอใส่</p></div>
+  <div class="todo-fill"><b>🏨 โรงแรมแชงกรีล่า (6 ธ.ค.)</b><p>รอใส่</p></div>
+  <div class="todo-fill"><b>🏨 โรงแรมลี่เจียง (7–8 ธ.ค.)</b><p>รอใส่</p></div>
+  <div class="todo-fill"><b>🚄 ตั๋วรถไฟ 3 ขบวน</b><p>รอใส่</p></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="fun">see you at 4,680 m 🐉❄️</div>
+  <div>เดินทางปลอดภัย กลับมาพร้อมรูปปังๆ นะ</div>
+  <div class="ver">อัปเดตล่าสุด <span id="ver"><!--ver-->28 พ.ย. 2026 11:13 น.<!--/ver--></span></div>
+  <div class="ver" id="offline-ok" hidden>📴 เก็บไว้ในเครื่องแล้ว เปิดได้แม้ไม่มีเน็ต</div>
+</footer>
+
+<div class="overlay" id="ov" role="dialog" aria-modal="true" aria-label="การ์ดแท็กซี่เต็มจอ">
+  <div class="say zh">师傅，请带我去这里，谢谢！🙏</div>
+  <div class="cn zh" id="ov-cn"></div>
+  <div class="addr zh" id="ov-addr"></div>
+  <div class="x">แตะเพื่อปิด</div>
+</div>
+
+<script>
+(function(){
+  // countdown + today highlight (Thailand/China times are close enough for day granularity: use China UTC+8)
+  var now = new Date();
+  var cn = new Date(now.getTime() + (now.getTimezoneOffset() + 480) * 60000);
+  var ymd = cn.getFullYear() + '-' + String(cn.getMonth()+1).padStart(2,'0') + '-' + String(cn.getDate()).padStart(2,'0');
+  var start = Date.UTC(2026,11,4), end = Date.UTC(2026,11,10);
+  var today = Date.UTC(cn.getFullYear(), cn.getMonth(), cn.getDate());
+  var t = document.getElementById('cd-text'), big = document.querySelector('.countdown .big');
+  if (today < start){
+    var d = Math.round((start - today)/86400000);
+    big.textContent = d; t.innerHTML = '<b>วัน</b> ก่อนบิน! เตรียมเสื้อหนาวด่วน 🧥';
+  } else if (today <= end){
+    var n = Math.round((today - start)/86400000) + 1;
+    big.textContent = 'D' + n; t.textContent = 'กำลังเที่ยวอยู่! แตะเพื่อไปที่แผนของวันนี้ 👇';
+    var el = document.querySelector('.day[data-date="'+ymd+'"]');
+    if (el){ el.classList.add('is-today'); document.getElementById('countdown').addEventListener('click', function(){ el.scrollIntoView({behavior:'smooth'}); }); }
+  } else {
+    big.textContent = '🥹'; t.textContent = 'จบทริปแล้ว คิดถึงยูนนานจัง';
+  }
+
+  // ---------- where am I now: by the trip plan, or by GPS when asked ----------
+  var CITY = {
+    bkk:{th:'กรุงเทพฯ', zh:'曼谷', e:'🇹🇭', lat:13.7563, lon:100.5018, r:120},
+    kmg:{th:'คุนหมิง', zh:'昆明', e:'🌸', alt:'1,890 m', wx:'4 ~ 17°C', c:'var(--mint)', lat:25.0389, lon:102.7183, r:110},
+    sgl:{th:'แชงกรีล่า', zh:'香格里拉', e:'🛕', alt:'3,300 m', wx:'-10 ~ 7°C', c:'var(--lav)', lat:27.8297, lon:99.7069, r:70, high:1},
+    lj:{th:'ลี่เจียง', zh:'丽江', e:'🏮', alt:'2,400 m', wx:'0 ~ 15°C', c:'var(--orange)', lat:26.8721, lon:100.2299, r:35},
+    yl:{th:'เขาหิมะมังกรหยก', zh:'玉龙雪山', e:'🐉', alt:'4,506–4,680 m', wx:'-15 ~ -5°C', c:'var(--sky)', lat:27.105, lon:100.205, r:20, high:1}
+  };
+  var PLAN = {
+    '2026-12-04':{c:'kmg', from:'bkk', d:'d1', msg:'วันแรก! MU6088 บิน 15:05 จากสุวรรณภูมิ ถึงคุนหมิง 18:30', sleep:'คุนหมิง'},
+    '2026-12-05':{c:'kmg', d:'d2', msg:'วันป่าหินสือหลิน + พระอาทิตย์ตกที่เขื่อนไห่เกิ่ง', sleep:'คุนหมิง'},
+    '2026-12-06':{c:'sgl', from:'kmg', d:'d3', msg:'วันย้ายเมือง: รถไฟคุนหมิง → แชงกรีล่า ความสูงพุ่ง เดินช้าๆ นะ', sleep:'แชงกรีล่า'},
+    '2026-12-07':{c:'lj', from:'sgl', d:'d4', msg:'วันย้ายเมือง: รถไฟแชงกรีล่า → ลี่เจียง', sleep:'ลี่เจียง'},
+    '2026-12-08':{c:'lj', also:'yl', d:'d5', msg:'วันบอสใหญ่! ขึ้นเขาหิมะมังกรหยก 🐉 ออกจากที่พัก 06:00', sleep:'ลี่เจียง'},
+    '2026-12-09':{c:'kmg', from:'lj', d:'d6', msg:'วันย้ายเมือง: รถไฟลี่เจียง → คุนหมิง', sleep:'คุนหมิง'},
+    '2026-12-10':{c:'bkk', from:'kmg', d:'d7', msg:'วันกลับบ้าน! ถึงสนามบิน 10:20 · MU741 บิน 13:20', sleep:'บ้าน 🏠'}
+  };
+  var GKEY = 'yunnan-era-gps', gpsMem = null;
+  var $ = function(id){ return document.getElementById(id); };
+  function km(a, b, c, d){
+    var r = Math.PI/180, x = (c-a)*r/2, y = (d-b)*r/2;
+    var h = Math.sin(x)*Math.sin(x) + Math.cos(a*r)*Math.cos(c*r)*Math.sin(y)*Math.sin(y);
+    return 2*6371*Math.asin(Math.sqrt(h));
+  }
+  function nearest(lat, lon){
+    var best = null, bd = 1e9;
+    for (var k in CITY){ var dd = km(lat, lon, CITY[k].lat, CITY[k].lon); if (dd < bd){ bd = dd; best = k; } }
+    return {k:best, km:Math.round(bd), inside:bd <= CITY[best].r};
+  }
+  function chip(txt, c, href){
+    var el = document.createElement(href ? 'a' : 'span');
+    el.className = 'chip'; el.style.setProperty('--c', c); el.textContent = txt;
+    if (href) el.href = href;
+    return el;
+  }
+  function two(x){ return String(x).padStart(2,'0'); }
+  function readGps(){
+    var g = gpsMem;
+    if (!g){ try { g = JSON.parse(localStorage.getItem(GKEY) || 'null'); } catch(e){} }
+    return (g && Date.now() - g.t < 6*3600000) ? g : null;
+  }
+  function paint(){
+    var p = PLAN[ymd], label = 'ตอนนี้อยู่ที่', key, title, zh, msg, go = '#urgent', goTxt = 'ดูภารกิจก่อนบิน 👇', cities = [], src = 'อิงจากวันที่ในแผนเที่ยว';
+    if (today < start){
+      key = 'bkk'; msg = 'อีก ' + Math.round((start - today)/86400000) + ' วันบิน MU6088 ไปคุนหมิง เคลียร์ภารกิจก่อนบินให้ครบนะ';
+    } else if (today > end){
+      key = 'bkk'; msg = 'กลับถึงไทยแล้ว ทริปจบแล้ว คิดถึงยูนนานจัง 🥹'; go = '#plan'; goTxt = 'ดูแผนทริปย้อนหลัง';
+    } else {
+      key = p.c; msg = p.msg; go = '#' + p.d; goTxt = 'ดูแผนวันนี้ 👇';
+      cities = [p.from, p.c, p.also];
+    }
+    title = CITY[key].th; zh = CITY[key].zh;
+    if (p && p.from){ label = 'วันนี้ย้ายเมือง'; title = CITY[p.from].th + ' → ' + CITY[p.c].th; zh = CITY[p.from].zh + ' → ' + CITY[p.c].zh; }
+    var g = readGps(), inside = true;
+    if (g){
+      var near = nearest(g.lat, g.lon), at = new Date(g.t);
+      inside = near.inside;
+      if (!inside && near.k === 'yl'){ near.k = 'lj'; near.km = Math.round(km(g.lat, g.lon, CITY.lj.lat, CITY.lj.lon)); }
+      key = near.k; label = inside ? 'ตอนนี้อยู่ที่ (GPS)' : 'ตอนนี้อยู่ระหว่างทาง ใกล้ที่สุดคือ';
+      title = CITY[key].th; zh = CITY[key].zh;
+      cities = key === 'yl' ? ['yl','lj'] : (key === 'lj' && p && p.also ? ['lj','yl'] : [key]);
+      src = 'อิงจาก GPS เมื่อ ' + two(at.getHours()) + ':' + two(at.getMinutes()) + ' น. · ห่างจากตัวเมือง ~' + near.km + ' km';
+    }
+    var C = CITY[key];
+    $('here-label').textContent = label; $('here-city').textContent = title; $('here-zh').textContent = zh;
+    $('here-emoji').textContent = C.e; $('here-msg').textContent = msg; $('here-src').textContent = src;
+    $('here-go').textContent = goTxt; $('here-go').setAttribute('href', go);
+    var chips = $('here-chips'); chips.textContent = '';
+    if (key === 'bkk' && today < start){
+      var arr = dayOf('kmg', '2026-12-04');
+      chips.appendChild(chip(arr ? '✈️ คุนหมิงวันที่ไปถึง ' + wxIcon(arr.code)[0] + ' ' + range(arr) : '✈️ ปลายทางแรก คุนหมิง 4 ~ 17°C', 'var(--mint)'));
+      chips.appendChild(chip('🧥 เตรียมเสื้อหนาว', 'var(--sun)', '#pack'));
+    }
+    if (inside && C.alt) chips.appendChild(chip('⛰️ ' + C.alt, C.c));
+    var lv = inside && C.wx ? liveText(key) : null;
+    if (lv) chips.appendChild(chip(lv, C.c));
+    else if (inside && C.wx) chips.appendChild(chip('🌡️ ' + C.wx + ' (เฉลี่ย)', C.c));
+    if (p && p.sleep) chips.appendChild(chip('🛏️ คืนนี้นอน' + p.sleep, 'var(--sun)'));
+    if (C.high || (p && (p.d === 'd3' || p.d === 'd5'))) chips.appendChild(chip('🫁 ระวังแพ้ความสูง', '#ffb3b3', '#altitude'));
+    document.querySelectorAll('.is-here').forEach(function(el){ el.classList.remove('is-here'); });
+    var hit = 0;
+    document.querySelectorAll('[data-city]').forEach(function(el){
+      var mine = el.getAttribute('data-city').split(' ');
+      for (var i = 0; i < mine.length; i++){ if (cities.indexOf(mine[i]) > -1){ el.classList.add('is-here'); if (el.classList.contains('taxi')) hit++; break; } }
+    });
+    $('here-taxi').hidden = !hit;
+    $('here').hidden = false;
+  }
+  if (today >= start && today <= end){
+    var bar = document.querySelectorAll('.coaster .bar')[Math.round((today - start)/86400000)];
+    if (bar) bar.classList.add('is-today');
+  }
+  $('here-taxi').addEventListener('click', function(ev){
+    var first = document.querySelector('.taxi.is-here');
+    if (first){ ev.preventDefault(); first.scrollIntoView({behavior:'smooth', block:'center'}); }
+  });
+  var gbtn = $('here-gps');
+  if ('geolocation' in navigator && window.isSecureContext && /^https?:$/.test(location.protocol)){
+    gbtn.hidden = false;
+    if (readGps()) gbtn.textContent = '📡 เช็กใหม่';
+    gbtn.addEventListener('click', function(){
+      gbtn.disabled = true; gbtn.textContent = '📡 กำลังหา...';
+      navigator.geolocation.getCurrentPosition(function(pos){
+        gpsMem = {lat:pos.coords.latitude, lon:pos.coords.longitude, t:Date.now()};
+        try { localStorage.setItem(GKEY, JSON.stringify(gpsMem)); } catch(e){}
+        gbtn.disabled = false; gbtn.textContent = '📡 เช็กใหม่';
+        paint();
+      }, function(err){
+        gbtn.disabled = false; gbtn.textContent = '📡 เช็กจาก GPS';
+        $('here-src').textContent = err.code === 1
+          ? 'ไม่ได้รับสิทธิ์ใช้ตำแหน่ง เลยใช้ตามแผนแทน (เปิดได้ที่ ตั้งค่า › ความเป็นส่วนตัว › บริการหาตำแหน่ง)'
+          : 'หาตำแหน่งไม่เจอ ลองใหม่ตอนอยู่ที่โล่งนะ ตอนนี้ใช้ตามแผนไปก่อน';
+      }, {enableHighAccuracy:false, timeout:20000, maximumAge:600000});
+    });
+  }
+  // ---------- live weather from Open-Meteo (free, no key, sends only the fixed city coordinates) ----------
+  // No internet: show the last saved forecast. Never loaded / no JS: the December averages in the HTML stay.
+  var WKEY = 'yunnan-era-wx', WX = null, WLIST = ['kmg','sgl','lj','yl'], WELEV = {kmg:1890, sgl:3300, lj:2400, yl:4506};
+  var STAY = {kmg:['2026-12-04','2026-12-05','2026-12-09','2026-12-10'], sgl:['2026-12-06','2026-12-07'], lj:['2026-12-07','2026-12-08','2026-12-09'], yl:['2026-12-08']};
+  var DAYWX = {d1:['kmg'], d2:['kmg'], d3:['sgl'], d4:['lj'], d5:['yl','lj'], d6:['kmg'], d7:['kmg']};
+  var DOW = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'], MON = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  try { WX = JSON.parse(localStorage.getItem(WKEY) || 'null'); } catch(e){}
+  function wxIcon(c){
+    if (c === 0) return ['☀️','แดดใส'];
+    if (c <= 2) return ['🌤️','มีเมฆบ้าง'];
+    if (c === 3) return ['☁️','เมฆมาก'];
+    if (c === 45 || c === 48) return ['☁️','หมอก'];
+    if (c >= 51 && c <= 57) return ['🌦️','ฝนปรอยๆ'];
+    if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) return ['🌧️','ฝนตก'];
+    if ((c >= 71 && c <= 77) || c === 85 || c === 86) return ['🌨️','หิมะตก'];
+    if (c >= 95) return ['⛈️','พายุฝน'];
+    return ['🌡️',''];
+  }
+  function deg(x){ return Math.round(x) + '°'; }
+  function range(d){ return deg(d.lo) + ' ~ ' + deg(d.hi) + 'C'; }
+  function dayOf(k, date){
+    if (!WX || !WX.c || !WX.c[k]) return null;
+    var d = WX.c[k].daily, i = d.time.indexOf(date);
+    return i < 0 ? null : {lo:d.temperature_2m_min[i], hi:d.temperature_2m_max[i], code:d.weather_code[i]};
+  }
+  function freshNow(k){ return (WX && WX.c && WX.c[k] && Date.now() - WX.t < 90*60000) ? WX.c[k].current : null; }
+  function stamp(t){ var d = new Date(t); return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + two(d.getHours()) + ':' + two(d.getMinutes()) + ' น.'; }
+  function short(date){ var y = +date.slice(0,4), m = +date.slice(5,7), d = +date.slice(8,10); return DOW[new Date(Date.UTC(y, m-1, d)).getUTCDay()] + ' ' + d; }
+  function liveText(k){
+    var n = freshNow(k), d = dayOf(k, ymd), parts = [];
+    if (n) parts.push('ตอนนี้ ' + deg(n.temperature_2m) + ' ' + wxIcon(n.weather_code)[0]);
+    if (d) parts.push('วันนี้ ' + deg(d.lo) + '~' + deg(d.hi));
+    return parts.length ? '🌡️ ' + parts.join(' · ') : null;
+  }
+  function renderWx(){
+    if (!WX || !WX.c) return;
+    document.querySelectorAll('.w[data-city]').forEach(function(card){
+      var k = card.getAttribute('data-city'), t = card.querySelector('.t'), lo = 99, hi = -99, rows = [];
+      if (!t.getAttribute('data-avg')) t.setAttribute('data-avg', t.textContent);
+      STAY[k].forEach(function(dt){
+        var d = dayOf(k, dt); if (!d) return;
+        lo = Math.min(lo, d.lo); hi = Math.max(hi, d.hi);
+        rows.push(short(dt) + ' ธ.ค. ' + wxIcon(d.code)[0] + ' ' + deg(d.lo) + '~' + deg(d.hi));
+      });
+      t.textContent = rows.length ? range({lo:lo, hi:hi}) : t.getAttribute('data-avg');
+      var box = card.querySelector('.live');
+      if (!box){ box = document.createElement('div'); box.className = 'live'; card.appendChild(box); }
+      box.textContent = '';
+      var n = freshNow(k);
+      if (n){ var nw = document.createElement('div'); nw.className = 'now'; nw.textContent = 'ตอนนี้ ' + deg(n.temperature_2m) + ' ' + wxIcon(n.weather_code).join(' '); box.appendChild(nw); }
+      if (rows.length){ var ul = document.createElement('ul'); rows.forEach(function(r){ var li = document.createElement('li'); li.textContent = r; ul.appendChild(li); }); box.appendChild(ul); }
+      var avg = document.createElement('div'); avg.className = 'avg'; avg.textContent = 'ค่าเฉลี่ย ธ.ค. ' + t.getAttribute('data-avg'); box.appendChild(avg);
+    });
+    document.querySelectorAll('.day[data-date]').forEach(function(day){
+      var dt = day.getAttribute('data-date'), ks = DAYWX[day.id] || [], parts = [];
+      ks.forEach(function(k, i){
+        var d = dayOf(k, dt); if (!d) return;
+        parts.push((ks.length > 1 ? (k === 'yl' ? 'บนเขา ' : CITY[k].th + ' ') : '') + wxIcon(d.code)[0] + ' ' + deg(d.lo) + '~' + deg(d.hi) + 'C');
+      });
+      var slot = day.querySelector('.wxday');
+      if (!parts.length){ if (slot) slot.hidden = true; return; }
+      if (!slot){ slot = document.createElement('span'); slot.className = 'wxday'; day.querySelector('.vibe').insertAdjacentElement('afterend', slot); }
+      slot.hidden = false; slot.textContent = parts.join(' · ');
+    });
+    var fresh = Date.now() - WX.t < 90*60000 && navigator.onLine !== false;
+    $('wx-note').textContent = (fresh ? '🛰️ พยากรณ์จริงจาก Open-Meteo อัปเดต ' : '📴 พยากรณ์ที่โหลดเก็บไว้ล่าสุด ') + stamp(WX.t) +
+      (fresh ? ' · ยิ่งใกล้วันยิ่งแม่น เปิดแอปตอนมีเน็ตจะอัปเดตเอง' : ' · ต่อเน็ตเมื่อไหร่จะอัปเดตเอง') + ' · ตัวเลขเล็กด้านล่างคือค่าเฉลี่ยเดือน ธ.ค.';
+  }
+  function loadWx(){
+    if (!window.fetch || navigator.onLine === false) return;
+    if (WX && Date.now() - WX.t < 30*60000) return;
+    var q = function(f){ return WLIST.map(f).join(','); };
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + q(function(k){ return CITY[k].lat; }) +
+      '&longitude=' + q(function(k){ return CITY[k].lon; }) + '&elevation=' + q(function(k){ return WELEV[k]; }) +
+      '&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai&forecast_days=16';
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctl) ctl.abort(); }, 10000);
+    fetch(url, ctl ? {signal:ctl.signal} : {}).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(list){
+      clearTimeout(timer);
+      if (!list || list.length !== WLIST.length) return;
+      var c = {};
+      WLIST.forEach(function(k, i){ c[k] = {current:list[i].current, daily:list[i].daily}; });
+      WX = {t:Date.now(), c:c};
+      try { localStorage.setItem(WKEY, JSON.stringify(WX)); } catch(e){}
+      renderWx(); paint();
+    }).catch(function(){ clearTimeout(timer); });
+  }
+  try { renderWx(); } catch(e){}
+  try { paint(); } catch(e){}
+  try { loadWx(); } catch(e){}
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden){ try { loadWx(); } catch(e){} } });
+  window.addEventListener('online', function(){ try { loadWx(); } catch(e){} });
+  window.addEventListener('offline', function(){ try { renderWx(); } catch(e){} });
+
+  // checklist
+  var KEY = 'yunnan-era-pack', saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){}
+  var boxes = document.querySelectorAll('#checklist input');
+  document.getElementById('prog').hidden = false;
+  function upd(){
+    var c = 0; boxes.forEach(function(b){ if (b.checked) c++; });
+    document.getElementById('pc').textContent = c + '/' + boxes.length;
+    document.getElementById('pf').style.width = (c/boxes.length*100) + '%';
+  }
+  boxes.forEach(function(b){
+    if (saved[b.dataset.k]) b.checked = true;
+    b.addEventListener('change', function(){
+      saved[b.dataset.k] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){}
+      upd();
+    });
+  });
+  upd();
+
+  // taxi overlay
+  var ov = document.getElementById('ov');
+  document.querySelectorAll('.taxi').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.getElementById('ov-cn').textContent = btn.querySelector('.cn').textContent;
+      var a = btn.querySelector('.addr');
+      document.getElementById('ov-addr').textContent = a ? a.textContent : '';
+      ov.classList.add('on');
+    });
+  });
+  ov.addEventListener('click', function(){ ov.classList.remove('on'); });
+})();
+</script>
+<script>
+// offline app: works only when opened from the https link (not from the Files app)
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+  navigator.serviceWorker.ready.then(function(){
+    return caches.match('./', {ignoreSearch:true});
+  }).then(function(r){
+    if (r) document.getElementById('offline-ok').hidden = false;
+  }).catch(function(){});
+}
+</script>
+</body>
+</html>

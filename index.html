@@ -190,7 +190,14 @@ section{padding:30px 0 6px;scroll-margin-top:60px}
 
 /* phrases */
 .phr{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.p{border:2.5px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--paper);box-shadow:3px 3px 0 var(--shadow)}
+.p{appearance:none;-webkit-appearance:none;font:inherit;color:var(--ink);text-align:left;width:100%;cursor:pointer;display:block;border:2.5px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--paper);box-shadow:3px 3px 0 var(--shadow)}
+.p:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.phr-h{margin:22px 0 4px;font-size:20px}
+.nums{margin-top:16px}
+.num-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;text-align:center;font-size:12px;font-weight:700}
+.num-row span{border:2px solid var(--line);border-radius:12px;padding:6px 2px;background:var(--bg)}
+.num-row b{display:block;font-size:20px}
+.num-row small{display:block;color:var(--muted)}
 .p .th{font-size:13px;font-weight:800;color:var(--muted)}
 .p .zh{display:block;font-size:22px;font-weight:800;line-height:1.3}
 .p .kk{display:block;font-size:14px;font-weight:700;background:var(--c);color:var(--on);border-radius:8px;padding:0 6px;margin-top:3px;width:fit-content}
@@ -944,28 +951,82 @@ html.js{scroll-behavior:auto}
 <!-- ========== TALK ========== -->
 <section class="page" id="talk">
   <h2 class="h2 fun">🗣️ ภาษาจีนเอาตัวรอด</h2>
+  <p class="hint">👆 แตะการ์ดไหนก็ได้ ตัวจีนจะขยายเต็มจอ ยื่นให้คนขาย/พนักงานอ่าน</p>
   <p class="lead">คำอ่านเป็นภาษาไทยเพื่อให้อ่านง่าย พูดไม่ชัดก็ไม่เป็นไร ยื่นจอให้อีกฝ่ายอ่านเลยก็ได้</p>
   <div class="phr">
-    <div class="p" style="--c:var(--sun)"><span class="th">สวัสดี</span><span class="zh">你好</span><span class="kk">หนี่ห่าว</span><span class="py">nǐ hǎo</span></div>
-    <div class="p" style="--c:var(--sun)"><span class="th">ขอบคุณ</span><span class="zh">谢谢</span><span class="kk">เซี่ยเซีย</span><span class="py">xièxie</span></div>
-    <div class="p" style="--c:var(--pink)"><span class="th">เท่าไหร่?</span><span class="zh">多少钱?</span><span class="kk">ตัวเซ่า เฉียน</span><span class="py">duōshao qián</span></div>
-    <div class="p" style="--c:var(--pink)"><span class="th">ลดหน่อยได้ไหม</span><span class="zh">便宜一点吧</span><span class="kk">เพียนอี๋ อี้เตี่ยน ปะ</span><span class="py">piányi yìdiǎn ba</span></div>
-    <div class="p" style="--c:var(--orange)"><span class="th">ไม่เอาเผ็ด</span><span class="zh">不要辣</span><span class="kk">ปู๋เย่า ล่า</span><span class="py">bú yào là</span></div>
-    <div class="p" style="--c:var(--orange)"><span class="th">เผ็ดนิดเดียว</span><span class="zh">微辣</span><span class="kk">เวย ล่า</span><span class="py">wēi là</span></div>
-    <div class="p" style="--c:var(--lime)"><span class="th">ไม่ใส่ผักชี</span><span class="zh">不要香菜</span><span class="kk">ปู๋เย่า เซียงไช่</span><span class="py">bú yào xiāngcài</span></div>
-    <div class="p" style="--c:var(--lime)"><span class="th">อร่อย!</span><span class="zh">好吃!</span><span class="kk">ห่าวชือ</span><span class="py">hǎochī</span></div>
-    <div class="p" style="--c:var(--sky)"><span class="th">ห้องน้ำอยู่ไหน</span><span class="zh">洗手间在哪里?</span><span class="kk">สี่โส่วเจียน ไจ้หนาหลี่</span><span class="py">xǐshǒujiān zài nǎlǐ</span></div>
-    <div class="p" style="--c:var(--sky)"><span class="th">เช็กบิล</span><span class="zh">买单</span><span class="kk">ม่ายตาน</span><span class="py">mǎidān</span></div>
-    <div class="p" style="--c:var(--lav)"><span class="th">จ่าย Alipay ได้ไหม</span><span class="zh">可以用支付宝吗?</span><span class="kk">เข่ออี่ ย่ง จือฟู่เป่า มะ</span><span class="py">kěyǐ yòng Zhīfùbǎo ma</span></div>
-    <div class="p" style="--c:var(--lav)"><span class="th">ฉันสแกนจ่ายนะ</span><span class="zh">我扫你</span><span class="kk">หว่อ ส่าว หนี่</span><span class="py">wǒ sǎo nǐ</span></div>
-    <div class="p" style="--c:var(--mint)"><span class="th">พาไปที่นี่หน่อย</span><span class="zh">请带我去这里</span><span class="kk">ฉิ่ง ไต้หว่อ ชวี่ เจ้อหลี่</span><span class="py">qǐng dài wǒ qù zhèlǐ</span></div>
-    <div class="p" style="--c:var(--mint)"><span class="th">ขอน้ำร้อน</span><span class="zh">我要热水</span><span class="kk">หว่อเย่า เร่อสุ่ย</span><span class="py">wǒ yào rè shuǐ</span></div>
-    <div class="p" style="--c:var(--sun)"><span class="th">ถ่ายรูปได้ไหม</span><span class="zh">可以拍照吗?</span><span class="kk">เข่ออี่ ไพเจ้า มะ</span><span class="py">kěyǐ pāizhào ma</span></div>
-    <div class="p" style="--c:var(--sun)"><span class="th">ฟังไม่เข้าใจ</span><span class="zh">听不懂</span><span class="kk">ทิง ปู้ต่ง</span><span class="py">tīng bu dǒng</span></div>
-    <div class="p" style="--c:var(--pink)"><span class="th">ฉันเป็นคนไทย</span><span class="zh">我是泰国人</span><span class="kk">หว่อซื่อ ไท่กั๋วเหริน</span><span class="py">wǒ shì Tàiguó rén</span></div>
-    <div class="p" style="--c:var(--pink)"><span class="th">ฉันแพ้ความสูง</span><span class="zh">我有高原反应</span><span class="kk">หว่อโหย่ว เกาหยวน ฝ่านอิ้ง</span><span class="py">wǒ yǒu gāoyuán fǎnyìng</span></div>
-    <div class="p" style="--c:#ffb3b3"><span class="th">ไปโรงพยาบาล</span><span class="zh">去医院</span><span class="kk">ชวี่ อีเยวี่ยน</span><span class="py">qù yīyuàn</span></div>
-    <div class="p" style="--c:#ffb3b3"><span class="th">ช่วยด้วย!</span><span class="zh">救命!</span><span class="kk">จิ้วมิ่ง</span><span class="py">jiùmìng</span></div>
+    <button type="button" class="p" style="--c:var(--sun)"><span class="th">สวัสดี</span><span class="zh">你好</span><span class="kk">หนี่ห่าว</span><span class="py">nǐ hǎo</span></button>
+    <button type="button" class="p" style="--c:var(--sun)"><span class="th">ขอบคุณ</span><span class="zh">谢谢</span><span class="kk">เซี่ยเซีย</span><span class="py">xièxie</span></button>
+    <button type="button" class="p" style="--c:var(--pink)"><span class="th">เท่าไหร่?</span><span class="zh">多少钱?</span><span class="kk">ตัวเซ่า เฉียน</span><span class="py">duōshao qián</span></button>
+    <button type="button" class="p" style="--c:var(--pink)"><span class="th">ลดหน่อยได้ไหม</span><span class="zh">便宜一点吧</span><span class="kk">เพียนอี๋ อี้เตี่ยน ปะ</span><span class="py">piányi yìdiǎn ba</span></button>
+    <button type="button" class="p" style="--c:var(--orange)"><span class="th">ไม่เอาเผ็ด</span><span class="zh">不要辣</span><span class="kk">ปู๋เย่า ล่า</span><span class="py">bú yào là</span></button>
+    <button type="button" class="p" style="--c:var(--orange)"><span class="th">เผ็ดนิดเดียว</span><span class="zh">微辣</span><span class="kk">เวย ล่า</span><span class="py">wēi là</span></button>
+    <button type="button" class="p" style="--c:var(--lime)"><span class="th">ไม่ใส่ผักชี</span><span class="zh">不要香菜</span><span class="kk">ปู๋เย่า เซียงไช่</span><span class="py">bú yào xiāngcài</span></button>
+    <button type="button" class="p" style="--c:var(--lime)"><span class="th">อร่อย!</span><span class="zh">好吃!</span><span class="kk">ห่าวชือ</span><span class="py">hǎochī</span></button>
+    <button type="button" class="p" style="--c:var(--sky)"><span class="th">ห้องน้ำอยู่ไหน</span><span class="zh">洗手间在哪里?</span><span class="kk">สี่โส่วเจียน ไจ้หนาหลี่</span><span class="py">xǐshǒujiān zài nǎlǐ</span></button>
+    <button type="button" class="p" style="--c:var(--sky)"><span class="th">เช็กบิล</span><span class="zh">买单</span><span class="kk">ม่ายตาน</span><span class="py">mǎidān</span></button>
+    <button type="button" class="p" style="--c:var(--lav)"><span class="th">จ่าย Alipay ได้ไหม</span><span class="zh">可以用支付宝吗?</span><span class="kk">เข่ออี่ ย่ง จือฟู่เป่า มะ</span><span class="py">kěyǐ yòng Zhīfùbǎo ma</span></button>
+    <button type="button" class="p" style="--c:var(--lav)"><span class="th">ฉันสแกนจ่ายนะ</span><span class="zh">我扫你</span><span class="kk">หว่อ ส่าว หนี่</span><span class="py">wǒ sǎo nǐ</span></button>
+    <button type="button" class="p" style="--c:var(--mint)"><span class="th">พาไปที่นี่หน่อย</span><span class="zh">请带我去这里</span><span class="kk">ฉิ่ง ไต้หว่อ ชวี่ เจ้อหลี่</span><span class="py">qǐng dài wǒ qù zhèlǐ</span></button>
+    <button type="button" class="p" style="--c:var(--mint)"><span class="th">ขอน้ำร้อน</span><span class="zh">我要热水</span><span class="kk">หว่อเย่า เร่อสุ่ย</span><span class="py">wǒ yào rè shuǐ</span></button>
+    <button type="button" class="p" style="--c:var(--sun)"><span class="th">ถ่ายรูปได้ไหม</span><span class="zh">可以拍照吗?</span><span class="kk">เข่ออี่ ไพเจ้า มะ</span><span class="py">kěyǐ pāizhào ma</span></button>
+    <button type="button" class="p" style="--c:var(--sun)"><span class="th">ฟังไม่เข้าใจ</span><span class="zh">听不懂</span><span class="kk">ทิง ปู้ต่ง</span><span class="py">tīng bu dǒng</span></button>
+    <button type="button" class="p" style="--c:var(--pink)"><span class="th">ฉันเป็นคนไทย</span><span class="zh">我是泰国人</span><span class="kk">หว่อซื่อ ไท่กั๋วเหริน</span><span class="py">wǒ shì Tàiguó rén</span></button>
+    <button type="button" class="p" style="--c:var(--pink)"><span class="th">ฉันแพ้ความสูง</span><span class="zh">我有高原反应</span><span class="kk">หว่อโหย่ว เกาหยวน ฝ่านอิ้ง</span><span class="py">wǒ yǒu gāoyuán fǎnyìng</span></button>
+    <button type="button" class="p" style="--c:#ffb3b3"><span class="th">ไปโรงพยาบาล</span><span class="zh">去医院</span><span class="kk">ชวี่ อีเยวี่ยน</span><span class="py">qù yīyuàn</span></button>
+    <button type="button" class="p" style="--c:#ffb3b3"><span class="th">ช่วยด้วย!</span><span class="zh">救命!</span><span class="kk">จิ้วมิ่ง</span><span class="py">jiùmìng</span></button>
+  </div>
+  <h3 class="phr-h fun">🧋 ร้านชานม</h3>
+  <p class="hint">ร้านจีนให้เลือกความหวานเป็น “分糖” เต็ม 10 ส่วน (3 ส่วน = หวานน้อย) และเลือกน้ำแข็งแยกกัน หลายร้านให้สแกนสั่งในมือถือ ถ้าไม่ไหวแตะการ์ดให้พนักงานดู</p>
+  <div class="phr">
+    <button type="button" class="p" style="--c:var(--pink)"><span class="th">ขออันนี้ 1 แก้ว</span><span class="zh">我要这个，一杯</span><span class="kk">หว่อเย่า เจ้อเก้อ อี้เปย</span><span class="py">wǒ yào zhège, yì bēi</span></button>
+    <button type="button" class="p" style="--c:var(--pink)"><span class="th">ไม่ใส่น้ำตาล (หวาน 0%)</span><span class="zh">不要糖</span><span class="kk">ปู๋เย่า ถัง</span><span class="py">bú yào táng</span></button>
+    <button type="button" class="p" style="--c:var(--pink)"><span class="th">หวานน้อย (30%)</span><span class="zh">三分糖</span><span class="kk">ซาน เฟิน ถัง</span><span class="py">sān fēn táng</span></button>
+    <button type="button" class="p" style="--c:var(--pink)"><span class="th">หวานครึ่งเดียว (50%)</span><span class="zh">五分糖</span><span class="kk">อู่ เฟิน ถัง</span><span class="py">wǔ fēn táng</span></button>
+    <button type="button" class="p" style="--c:var(--pink)"><span class="th">หวาน 70%</span><span class="zh">七分糖</span><span class="kk">ชี เฟิน ถัง</span><span class="py">qī fēn táng</span></button>
+    <button type="button" class="p" style="--c:var(--pink)"><span class="th">หวานปกติ (100%)</span><span class="zh">全糖</span><span class="kk">เฉวียน ถัง</span><span class="py">quán táng</span></button>
+    <button type="button" class="p" style="--c:var(--pink)"><span class="th">ไม่ใส่น้ำแข็ง</span><span class="zh">去冰</span><span class="kk">ชวี่ ปิง</span><span class="py">qù bīng</span></button>
+    <button type="button" class="p" style="--c:var(--pink)"><span class="th">น้ำแข็งน้อย</span><span class="zh">少冰</span><span class="kk">เส่า ปิง</span><span class="py">shǎo bīng</span></button>
+    <button type="button" class="p" style="--c:var(--pink)"><span class="th">ไม่เย็น (อุณหภูมิห้อง)</span><span class="zh">常温</span><span class="kk">ฉาง เวิน</span><span class="py">cháng wēn</span></button>
+    <button type="button" class="p" style="--c:var(--pink)"><span class="th">ขอแบบร้อน</span><span class="zh">要热的</span><span class="kk">เย่า เร่อ เตอะ</span><span class="py">yào rè de</span></button>
+    <button type="button" class="p" style="--c:var(--pink)"><span class="th">แก้วใหญ่ / แก้วกลาง</span><span class="zh">大杯 / 中杯</span><span class="kk">ต้า เปย / จง เปย</span><span class="py">dà bēi / zhōng bēi</span></button>
+    <button type="button" class="p" style="--c:var(--pink)"><span class="th">เพิ่มไข่มุก</span><span class="zh">加珍珠</span><span class="kk">เจีย เจินจู</span><span class="py">jiā zhēnzhū</span></button>
+  </div>
+  <h3 class="phr-h fun">🍜 ร้านอาหาร</h3>
+  <p class="hint">ถามเรื่องเนื้อสัตว์ เผ็ด และสั่งกลับบ้าน ใช้คู่กับการ์ด “ไม่เอาเผ็ด / ไม่ใส่ผักชี” ด้านบน</p>
+  <div class="phr">
+    <button type="button" class="p" style="--c:var(--orange)"><span class="th">ขอเมนูหน่อย</span><span class="zh">请给我菜单</span><span class="kk">ฉิ่ง เก๋ย หว่อ ไช่ตาน</span><span class="py">qǐng gěi wǒ càidān</span></button>
+    <button type="button" class="p" style="--c:var(--orange)"><span class="th">เอาอันนี้ 1 ที่</span><span class="zh">要这个，一份</span><span class="kk">เย่า เจ้อเก้อ อี๋ เฟิ่น</span><span class="py">yào zhège, yí fèn</span></button>
+    <button type="button" class="p" style="--c:var(--orange)"><span class="th">อันนี้หมูใช่ไหม</span><span class="zh">这个是猪肉吗？</span><span class="kk">เจ้อเก้อ ซื่อ จูโร่ว มะ</span><span class="py">zhège shì zhūròu ma</span></button>
+    <button type="button" class="p" style="--c:var(--orange)"><span class="th">ไม่กินหมู</span><span class="zh">我不吃猪肉</span><span class="kk">หว่อ ปู้ชือ จูโร่ว</span><span class="py">wǒ bù chī zhūròu</span></button>
+    <button type="button" class="p" style="--c:var(--orange)"><span class="th">เนื้อวัวหรือไก่</span><span class="zh">是牛肉还是鸡肉？</span><span class="kk">ซื่อ หนิวโร่ว ไหสื้อ จีโร่ว</span><span class="py">shì niúròu háishi jīròu</span></button>
+    <button type="button" class="p" style="--c:var(--orange)"><span class="th">เผ็ดไหม</span><span class="zh">辣不辣？</span><span class="kk">ล่า ปู๋ ล่า</span><span class="py">là bu là</span></button>
+    <button type="button" class="p" style="--c:var(--orange)"><span class="th">เผ็ดน้อย</span><span class="zh">少辣</span><span class="kk">เส่า ล่า</span><span class="py">shǎo là</span></button>
+    <button type="button" class="p" style="--c:var(--orange)"><span class="th">ไม่ใส่ต้นหอม</span><span class="zh">不要葱</span><span class="kk">ปู๋เย่า ชง</span><span class="py">bú yào cōng</span></button>
+    <button type="button" class="p" style="--c:var(--orange)"><span class="th">กินที่ร้าน</span><span class="zh">在这儿吃</span><span class="kk">ไจ้ เจ้อร์ ชือ</span><span class="py">zài zhèr chī</span></button>
+    <button type="button" class="p" style="--c:var(--orange)"><span class="th">ห่อกลับบ้าน</span><span class="zh">打包</span><span class="kk">ต่า เปา</span><span class="py">dǎbāo</span></button>
+    <button type="button" class="p" style="--c:var(--orange)"><span class="th">สั่งเท่านี้พอ 2 คนไหม</span><span class="zh">两个人够吗？</span><span class="kk">เหลี่ยงเก้อ เหริน โก้ว มะ</span><span class="py">liǎng ge rén gòu ma</span></button>
+    <button type="button" class="p" style="--c:var(--orange)"><span class="th">เห็ดสุกหรือยัง (หม้อไฟเห็ด)</span><span class="zh">菌子熟了吗？</span><span class="kk">จวินจึ สู๋ เลอ มะ</span><span class="py">jūnzi shú le ma</span></button>
+  </div>
+  <h3 class="phr-h fun">🛍️ ร้านเสื้อผ้า / ตลาด</h3>
+  <p class="hint">ถามราคา ต่อราคา ลองชุด ขอไซซ์ แตะการ์ดให้คนขายดูได้เลย</p>
+  <div class="phr">
+    <button type="button" class="p" style="--c:var(--sky)"><span class="th">อันนี้เท่าไหร่</span><span class="zh">这个多少钱？</span><span class="kk">เจ้อเก้อ ตัวเซ่า เฉียน</span><span class="py">zhège duōshao qián</span></button>
+    <button type="button" class="p" style="--c:var(--sky)"><span class="th">เอาอันนี้ 1 อัน</span><span class="zh">我要这个，一个</span><span class="kk">หว่อเย่า เจ้อเก้อ อี๋ เก้อ</span><span class="py">wǒ yào zhège, yí ge</span></button>
+    <button type="button" class="p" style="--c:var(--sky)"><span class="th">เอาเสื้อตัวนี้ 1 ตัว</span><span class="zh">我要这件</span><span class="kk">หว่อเย่า เจ้อ เจี้ยน</span><span class="py">wǒ yào zhè jiàn</span></button>
+    <button type="button" class="p" style="--c:var(--sky)"><span class="th">ลองได้ไหม</span><span class="zh">可以试一下吗？</span><span class="kk">เข่ออี่ ซื่อ อี๋เซี่ย มะ</span><span class="py">kěyǐ shì yíxià ma</span></button>
+    <button type="button" class="p" style="--c:var(--sky)"><span class="th">มีไซซ์ใหญ่กว่านี้ไหม</span><span class="zh">有大一号的吗？</span><span class="kk">โหย่ว ต้า อี๋เฮ่า เตอะ มะ</span><span class="py">yǒu dà yí hào de ma</span></button>
+    <button type="button" class="p" style="--c:var(--sky)"><span class="th">มีไซซ์เล็กกว่านี้ไหม</span><span class="zh">有小一号的吗？</span><span class="kk">โหย่ว เสี่ยว อี๋เฮ่า เตอะ มะ</span><span class="py">yǒu xiǎo yí hào de ma</span></button>
+    <button type="button" class="p" style="--c:var(--sky)"><span class="th">มีสีอื่นไหม</span><span class="zh">有别的颜色吗？</span><span class="kk">โหย่ว เปี๋ยเตอะ เหยียนเซ่อ มะ</span><span class="py">yǒu bié de yánsè ma</span></button>
+    <button type="button" class="p" style="--c:var(--sky)"><span class="th">ซื้อ 2 ชิ้น ลดได้ไหม</span><span class="zh">买两个能便宜点吗？</span><span class="kk">หม่าย เหลี่ยงเก้อ เหนิง เพียนอี๋ เตี่ยน มะ</span><span class="py">mǎi liǎng ge néng piányi diǎn ma</span></button>
+    <button type="button" class="p" style="--c:var(--sky)"><span class="th">ขอถุงหน่อย</span><span class="zh">请给我一个袋子</span><span class="kk">ฉิ่ง เก๋ย หว่อ อี๋เก้อ ไต้จึ</span><span class="py">qǐng gěi wǒ yí ge dàizi</span></button>
+    <button type="button" class="p" style="--c:var(--sky)"><span class="th">จ่าย WeChat ได้ไหม</span><span class="zh">可以用微信支付吗？</span><span class="kk">เข่ออี่ ย่ง เวยซิ่น จือฟู่ มะ</span><span class="py">kěyǐ yòng Wēixìn zhīfù ma</span></button>
+    <button type="button" class="p" style="--c:var(--sky)"><span class="th">ขอดูก่อนนะ</span><span class="zh">我先看看</span><span class="kk">หว่อ เซียน ค่านคั่น</span><span class="py">wǒ xiān kànkan</span></button>
+    <button type="button" class="p" style="--c:var(--sky)"><span class="th">ไม่เอาแล้ว ขอบคุณ</span><span class="zh">不用了，谢谢</span><span class="kk">ปู๋ย่ง เลอ เซี่ยเซีย</span><span class="py">bú yòng le, xièxie</span></button>
+  </div>
+  <div class="card nums">
+    <b>✋ ตัวเลขเวลาซื้อของ</b>
+    <div class="num-row"><span>1 อัน<br><b class="zh">一个</b><small>อี๋ เก้อ</small></span><span>2 อัน<br><b class="zh">两个</b><small>เหลี่ยง เก้อ</small></span><span>3 อัน<br><b class="zh">三个</b><small>ซาน เก้อ</small></span><span>¥10<br><b class="zh">十块</b><small>สือ ไคว่</small></span></div>
+    <p class="note">คนจีนพูดราคาเป็น “块” (ไคว่) = หยวน · 2 อันใช้ “两” (เหลี่ยง) ไม่ใช่ “二” · ชูนิ้วบอกจำนวนได้เลย</p>
   </div>
 </section>
 
@@ -1179,7 +1240,7 @@ html.js{scroll-behavior:auto}
 <footer>
   <div class="fun">see you at 4,680 m 🐉❄️</div>
   <div>เดินทางปลอดภัย กลับมาพร้อมรูปปังๆ นะ</div>
-  <div class="ver">อัปเดตล่าสุด <span id="ver"><!--ver-->28 พ.ย. 2026 15:09 น.<!--/ver--></span></div>
+  <div class="ver">อัปเดตล่าสุด <span id="ver"><!--ver-->28 พ.ย. 2026 15:10 น.<!--/ver--></span></div>
   <div class="ver" id="offline-ok" hidden>📴 เก็บไว้ในเครื่องแล้ว เปิดได้แม้ไม่มีเน็ต</div>
   <button class="reload" id="reload" type="button" hidden onclick="location.reload()">🔄 โหลดฉบับล่าสุด</button>
 </footer>
@@ -1655,8 +1716,18 @@ html.js{scroll-behavior:auto}
 
   // taxi overlay
   var ov = document.getElementById('ov');
+  var sayEl = ov.querySelector('.say'), sayTaxi = sayEl.textContent;
+  document.querySelectorAll('#talk .p').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      sayEl.textContent = '🗣️ ' + btn.querySelector('.th').textContent;
+      document.getElementById('ov-cn').textContent = btn.querySelector('.zh').textContent;
+      document.getElementById('ov-addr').textContent = btn.querySelector('.kk').textContent + ' · ' + btn.querySelector('.py').textContent;
+      ov.classList.add('on');
+    });
+  });
   document.querySelectorAll('.taxi').forEach(function(btn){
     btn.addEventListener('click', function(){
+      sayEl.textContent = sayTaxi;
       document.getElementById('ov-cn').textContent = btn.querySelector('.cn').textContent;
       var a = btn.querySelector('.addr');
       document.getElementById('ov-addr').textContent = a ? a.textContent : '';

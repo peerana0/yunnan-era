@@ -190,7 +190,7 @@ section{padding:30px 0 6px;scroll-margin-top:60px}
 
 /* phrases */
 .phr{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.p{appearance:none;-webkit-appearance:none;font:inherit;color:var(--ink);text-align:left;width:100%;cursor:pointer;display:block;border:2.5px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--paper);box-shadow:3px 3px 0 var(--shadow)}
+.p{appearance:none;-webkit-appearance:none;font:inherit;color:var(--ink);text-align:left;width:100%;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;border:2.5px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--paper);box-shadow:3px 3px 0 var(--shadow)}
 .p:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
 .phr-h{margin:22px 0 4px;font-size:20px}
 .nums{margin-top:16px}
@@ -1240,7 +1240,7 @@ html.js{scroll-behavior:auto}
 <footer>
   <div class="fun">see you at 4,680 m 🐉❄️</div>
   <div>เดินทางปลอดภัย กลับมาพร้อมรูปปังๆ นะ</div>
-  <div class="ver">อัปเดตล่าสุด <span id="ver"><!--ver-->28 พ.ย. 2026 15:10 น.<!--/ver--></span></div>
+  <div class="ver">อัปเดตล่าสุด <span id="ver"><!--ver-->28 พ.ย. 2026 15:11 น.<!--/ver--></span></div>
   <div class="ver" id="offline-ok" hidden>📴 เก็บไว้ในเครื่องแล้ว เปิดได้แม้ไม่มีเน็ต</div>
   <button class="reload" id="reload" type="button" hidden onclick="location.reload()">🔄 โหลดฉบับล่าสุด</button>
 </footer>

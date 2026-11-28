@@ -2,6 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fff3e2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16132a" media="(prefers-color-scheme: dark)">
@@ -258,12 +259,153 @@ footer .ver{font-size:12.5px;font-weight:600;margin-top:8px}
   .sos{grid-template-columns:repeat(2,1fr)}
 }
 @media (min-width:640px){ .taxi-grid{grid-template-columns:1fr 1fr} }
-@media (prefers-reduced-motion:reduce){ .sticker,.marquee .track{animation:none} html{scroll-behavior:auto} }
+
+/* ---------- ROAD MAP (home) ---------- */
+.roadmap{padding-top:22px}
+.road{list-style:none;margin:6px 0 0;padding:0;position:relative}
+.road::before{content:"";position:absolute;left:21px;top:20px;bottom:30px;width:13px;background:#2b2640;border:2.5px solid var(--line);border-radius:9px}
+.road::after{content:"";position:absolute;left:29px;top:26px;bottom:36px;width:2px;background:repeating-linear-gradient(var(--sun) 0 9px,transparent 9px 18px);animation:dash 1.2s linear infinite}
+.stop{position:relative;padding-left:66px;animation:dropin .55s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*80ms)}
+.st{display:block;text-decoration:none;color:inherit;background:var(--paper);border:2.5px solid var(--line);border-radius:18px;padding:9px 12px 10px;box-shadow:4px 4px 0 var(--shadow);transition:transform .15s}
+.stop:nth-of-type(odd) .st{transform:rotate(-1deg)} .stop:nth-of-type(even) .st{transform:rotate(1deg)}
+.st:active{transform:scale(.97) rotate(0)!important;box-shadow:1px 1px 0 var(--shadow)}
+.node{position:absolute;left:5px;top:10px;width:50px;height:50px;border-radius:50%;background:var(--c);border:3px solid var(--line);display:grid;place-items:center;font-size:25px;box-shadow:3px 3px 0 var(--shadow);z-index:1}
+.st-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.st-date{font-size:11.5px;font-weight:800;background:var(--c);color:var(--on);border:2px solid var(--line);border-radius:999px;padding:0 8px}
+.st-pin{display:none;font-size:11.5px;font-weight:800;background:var(--red);color:#fff;border:2px solid var(--line);border-radius:999px;padding:0 8px;animation:wiggle 1.4s ease-in-out infinite}
+.st b{display:block;font-size:19px;line-height:1.25;margin-top:3px}
+.st b .zh{font-size:13px;color:var(--muted);font-weight:700}
+.st small{display:block;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.35}
+.st-wx{display:block;margin-top:3px;font-size:12.5px;font-weight:800}
+.st-wx:empty{display:none}
+.leg{position:relative;padding:9px 0 13px 66px;font-size:12.5px;font-weight:800;color:var(--muted);animation:dropin .55s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*80ms)}
+.leg .car{position:absolute;left:14px;top:6px;width:32px;height:32px;display:grid;place-items:center;font-size:17px;background:var(--paper);border:2px solid var(--line);border-radius:50%;z-index:1}
+.leg-now{display:none;margin-left:6px;font-size:11.5px;background:var(--red);color:#fff;border:2px solid var(--line);border-radius:999px;padding:0 8px}
+.stop.now .node{animation:pulse 1.6s ease-in-out infinite}
+.stop.now .node::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px dashed var(--red);animation:spin 7s linear infinite}
+.stop.now .st{outline:3px dashed var(--red);outline-offset:3px}
+.stop.now .st-pin{display:inline-block}
+.stop.done .st{opacity:.62}
+.stop.done .node::after{content:"✓";position:absolute;right:-7px;top:-7px;width:21px;height:21px;border-radius:50%;background:var(--lime);border:2px solid var(--line);color:#1d1a2f;font-size:12px;font-weight:900;display:grid;place-items:center;animation:stamp .45s cubic-bezier(.2,1.6,.4,1) both}
+.leg.done{opacity:.55}
+.leg.now{color:var(--ink)}
+.leg.now .leg-now{display:inline-block;animation:wiggle 1.4s ease-in-out infinite}
+.leg.now .car{background:var(--sun);animation:drive 1.8s ease-in-out infinite}
+
+/* ---------- PAGES + TAB BAR (only when JS runs; the Files app shows everything in one long page) ---------- */
+.tabbar,.back,.filters,.toast{display:none}
+html.js{scroll-behavior:auto}
+.js .page{display:none}
+.js .page.on{display:block;animation:pagein .42s cubic-bezier(.2,1.3,.4,1) both}
+.js .nav{display:none}
+.js body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.js .stats,.js .hero .sub small{display:none}
+.js .hero{padding-bottom:14px}
+.js .hero h1{font-size:clamp(52px,15vw,96px)}
+.js section.page{padding-top:18px}
+.js .tabbar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;max-width:560px;margin:0 auto;gap:4px;padding:6px;background:var(--paper);border:2.5px solid var(--line);border-radius:24px;box-shadow:4px 4px 0 var(--shadow)}
+.tabbar a{flex:1;text-align:center;text-decoration:none;color:var(--ink);font-size:11px;font-weight:800;line-height:1.15;padding:5px 0 6px;border-radius:16px;border:2px solid transparent;transition:transform .15s}
+.tabbar a span{display:block;font-size:22px;line-height:1.15}
+.tabbar a:active{transform:scale(.88)}
+.tabbar a.on{background:var(--sun);color:#1d1a2f;border-color:var(--line)}
+.tabbar a.on span{animation:jelly .6s both}
+.js .back{display:inline-block;margin:0 0 10px;text-decoration:none;font-weight:800;font-size:14px;padding:4px 12px;border:2px solid var(--line);border-radius:999px;background:var(--paper);box-shadow:2px 2px 0 var(--shadow)}
+.back:active{transform:translate(2px,2px);box-shadow:none}
+
+/* more page tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tiles a{display:flex;flex-direction:column;gap:4px;min-height:98px;justify-content:center;text-decoration:none;color:var(--on);font-weight:800;font-size:15px;line-height:1.25;padding:12px;background:var(--c);border:2.5px solid var(--line);border-radius:20px;box-shadow:4px 4px 0 var(--shadow);animation:dropin .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*60ms)}
+.tiles a span{font-size:32px;line-height:1;display:inline-block;animation:floaty 3s ease-in-out infinite;animation-delay:calc(var(--i)*-.4s)}
+.tiles a:nth-child(4n+1),.tiles a:nth-child(4n+4){rotate:-1.2deg} .tiles a:nth-child(4n+2),.tiles a:nth-child(4n+3){rotate:1.2deg}
+.tiles a:active{transform:scale(.95);box-shadow:1px 1px 0 var(--shadow)}
+
+/* plan day tabs */
+.daytabs{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:0 0 16px}
+.daytabs a{text-align:center;text-decoration:none;color:var(--ink);font-weight:900;font-size:14px;line-height:1.1;padding:6px 0;background:var(--paper);border:2px solid var(--line);border-radius:12px;box-shadow:2px 2px 0 var(--shadow)}
+.daytabs a small{display:block;font-size:10px;font-weight:700;color:var(--muted)}
+.daytabs a.on{background:var(--pink);color:#1d1a2f;animation:jelly .5s both}
+.daytabs a.on small{color:#1d1a2f}
+.js #plan .day{display:none}
+.js #plan .day.sel{display:block;animation:pagein .4s cubic-bezier(.2,1.3,.4,1) both}
+.daynav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.daynav a{text-decoration:none;font-weight:800;font-size:13.5px;color:var(--on);background:var(--sun);border:2px solid var(--line);border-radius:999px;padding:5px 12px;box-shadow:2px 2px 0 var(--shadow)}
+.daynav .nx{margin-left:auto}
+
+/* taxi filters */
+.js .filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.filters button{appearance:none;-webkit-appearance:none;font:inherit;font-size:13.5px;font-weight:800;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:5px 12px;box-shadow:2px 2px 0 var(--shadow);cursor:pointer}
+.filters button.on{background:var(--sky);color:#1d1a2f;animation:jelly .5s both}
+.taxi-grid[data-f="kmg"] .taxi:not([data-city~="kmg"]),
+.taxi-grid[data-f="sgl"] .taxi:not([data-city~="sgl"]),
+.taxi-grid[data-f="lj"] .taxi:not([data-city~="lj"]){display:none}
+
+/* update toast */
+.js .toast:not([hidden]){display:block;position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));z-index:45;transform:translateX(-50%);font:inherit;font-weight:800;font-size:14.5px;color:#1d1a2f;background:var(--lime);border:2.5px solid #1d1a2f;border-radius:999px;padding:9px 18px;box-shadow:4px 4px 0 #1d1a2f;white-space:nowrap;animation:toastin .6s cubic-bezier(.2,1.6,.4,1) both}
+
+/* snow on the cover */
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.snow i{position:absolute;top:-24px;left:var(--x);font-style:normal;font-size:var(--s);color:var(--sky);opacity:.75;animation:fall var(--d) linear infinite;animation-delay:var(--dl)}
+.hero > *:not(.snow):not(.sticker){position:relative;z-index:1}
+
+/* extra cute motion */
+.hero h1 .era{animation:eraw 3.6s ease-in-out infinite}
+.kicker{animation:wiggle 4s ease-in-out infinite}
+.countdown .big{display:inline-block;animation:heartbeat 1.8s ease-in-out infinite}
+.here-pin{animation:pinbounce 1.6s ease-in-out infinite}
+.here-emoji{animation:floaty 3s ease-in-out infinite}
+.w .e{display:inline-block;animation:floaty 3.4s ease-in-out infinite}
+.w:nth-child(2) .e{animation-delay:-.8s} .w:nth-child(3) .e{animation-delay:-1.6s} .w:nth-child(4) .e{animation-delay:-2.4s}
+.day.is-today .dnum{animation:wiggle 1.2s ease-in-out infinite}
+.check input:checked{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.progress.all > span:last-child{display:inline-block;animation:spin 1.2s linear infinite}
+.overlay.on .cn{animation:zoomin .35s cubic-bezier(.2,1.5,.4,1) both}
+.taxi.is-here{animation:nudge 2.4s ease-in-out infinite}
+.sos a:active,.app:active,.p:active{transform:scale(.96)}
+@keyframes dash{to{background-position:0 18px}}
+@keyframes dropin{from{opacity:0;translate:0 -18px;scale:.9}to{opacity:1;translate:0 0;scale:1}}
+@keyframes pagein{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{scale:1}50%{scale:1.12}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes wiggle{0%,100%{rotate:0deg}25%{rotate:-4deg}75%{rotate:4deg}}
+@keyframes stamp{from{scale:2.2;opacity:0}to{scale:1;opacity:1}}
+@keyframes drive{0%,100%{translate:0 0}50%{translate:0 8px}}
+@keyframes jelly{0%{scale:1}30%{scale:1.25 .8}55%{scale:.88 1.12}75%{scale:1.06 .96}100%{scale:1}}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes heartbeat{0%,100%{scale:1}15%{scale:1.18}30%{scale:1}45%{scale:1.1}}
+@keyframes pinbounce{0%,100%{translate:0 0}40%{translate:0 -7px}60%{translate:0 0}75%{translate:0 -3px}}
+@keyframes eraw{0%,100%{rotate:0deg}50%{rotate:3deg}}
+@keyframes pop{0%{scale:1}40%{scale:1.35}100%{scale:1}}
+@keyframes zoomin{from{scale:.6;opacity:0}to{scale:1;opacity:1}}
+@keyframes nudge{0%,100%{translate:0 0}50%{translate:3px 0}}
+@keyframes toastin{from{opacity:0;translate:0 30px}to{opacity:1;translate:0 0}}
+@keyframes fall{from{transform:translate(0,0) rotate(0deg)}to{transform:translate(var(--dx),780px) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .snow{display:none}
+}
 </style>
 </head>
 <body>
 
+<nav class="nav" aria-label="เมนู"><div class="row">
+  <a href="#home">🗺️ แผนที่</a>
+  <a href="#urgent">🚨 ด่วน</a>
+  <a href="#booking">📌 การจอง</a>
+  <a href="#plan">🗓️ แผนรายวัน</a>
+  <a href="#taxi">🚕 การ์ดแท็กซี่</a>
+  <a href="#talk">🗣️ ภาษาจีน</a>
+  <a href="#route">🎢 ความสูง+อากาศ</a>
+  <a href="#apps">📱 แอป</a>
+  <a href="#pack">🎒 ของต้องแพ็ก</a>
+  <a href="#altitude">🫁 แพ้ความสูง</a>
+  <a href="#money">💸 ค่าเข้า</a>
+  <a href="#sos">🆘 ฉุกเฉิน</a>
+</div></nav>
+
+<div class="page on" id="home">
 <header class="hero">
+  <div class="snow" aria-hidden="true"><i style="--x:6%;--d:9s;--dl:-1s;--s:14px;--dx:30px">❄</i><i style="--x:18%;--d:12s;--dl:-5s;--s:10px;--dx:-20px">❄</i><i style="--x:30%;--d:10s;--dl:-8s;--s:16px;--dx:25px">❄</i><i style="--x:44%;--d:13s;--dl:-2s;--s:11px;--dx:-30px">❄</i><i style="--x:57%;--d:9.5s;--dl:-6s;--s:13px;--dx:20px">❄</i><i style="--x:69%;--d:11s;--dl:-3s;--s:9px;--dx:-15px">❄</i><i style="--x:80%;--d:14s;--dl:-9s;--s:15px;--dx:30px">❄</i><i style="--x:91%;--d:10.5s;--dl:-4s;--s:10px;--dx:-25px">❄</i><i style="--x:12%;--d:15s;--dl:-11s;--s:12px;--dx:15px">❄</i><i style="--x:64%;--d:12.5s;--dl:-7s;--s:14px;--dx:-20px">❄</i></div>
   <div class="sticker s1" aria-hidden="true">🐉</div>
   <div class="sticker s2" aria-hidden="true">🐮</div>
   <div class="sticker s3" aria-hidden="true">❄️</div>
@@ -300,23 +442,49 @@ footer .ver{font-size:12.5px;font-weight:600;margin-top:8px}
   <span>昆明 คุนหมิง</span><span>✦</span><span>香格里拉 แชงกรีล่า</span><span>✦</span><span>丽江 ลี่เจียง</span><span>✦</span><span>玉龙雪山 มังกรหยก</span><span>✦</span><span>ห้ามลืมเสื้อขนเป็ด 🧥</span><span>✦</span>
 </div></div>
 
-<nav class="nav" aria-label="เมนู"><div class="row">
-  <a href="#urgent">🚨 ด่วน</a>
-  <a href="#route">🎢 เส้นทาง</a>
-  <a href="#plan">🗓️ แผนรายวัน</a>
-  <a href="#taxi">🚕 การ์ดแท็กซี่</a>
-  <a href="#talk">🗣️ ภาษาจีน</a>
-  <a href="#apps">📱 แอป</a>
-  <a href="#pack">🎒 ของต้องแพ็ก</a>
-  <a href="#altitude">🫁 แพ้ความสูง</a>
-  <a href="#money">💸 ค่าเข้า</a>
-  <a href="#sos">🆘 ฉุกเฉิน</a>
-</div></nav>
+<div class="wrap">
+<section class="roadmap" id="map" aria-label="เส้นทางทริป">
+  <h2 class="h2 fun">🗺️ Road map <span class="tag">แตะเพื่อดูแผน</span></h2>
+  <ol class="road">
+    <li class="stop" data-stop="0" style="--c:var(--pink);--i:0"><span class="node" aria-hidden="true">🇹🇭</span><a class="st" href="#booking">
+      <span class="st-top"><span class="st-date">ศ. 4 ธ.ค.</span><span class="st-pin">📍 อยู่ตรงนี้</span></span>
+      <b class="fun">กรุงเทพฯ</b><small>✈️ MU6088 15:05 จากสุวรรณภูมิ</small></a></li>
+    <li class="leg" data-leg="0" style="--i:1"><span class="car">✈️</span><span class="leg-txt">บิน 2 ชม. 25 นาที</span><span class="leg-now">กำลังบิน!</span></li>
+    <li class="stop" data-stop="1" style="--c:var(--mint);--i:2"><span class="node" aria-hidden="true">🌸</span><a class="st" href="#d1">
+      <span class="st-top"><span class="st-date">D1–D2 · 4–5 ธ.ค.</span><span class="st-pin">📍 อยู่ตรงนี้</span></span>
+      <b class="fun">คุนหมิง <span class="zh">昆明</span></b><small>⛰️ 1,890 m · 🛏️ 2 คืน · ป่าหิน นกนางนวล ตลาดดอกไม้</small><span class="st-wx" data-wxc="kmg" data-wxd="2026-12-05"></span></a></li>
+    <li class="leg" data-leg="1" style="--i:3"><span class="car">🚄</span><span class="leg-txt">รถไฟ ~4.5–5.5 ชม. · ความสูงพุ่ง +1,400 m</span><span class="leg-now">วันย้ายเมือง</span></li>
+    <li class="stop" data-stop="2" style="--c:var(--lav);--i:4"><span class="node" aria-hidden="true">🛕</span><a class="st" href="#d3">
+      <span class="st-top"><span class="st-date">D3 · 6 ธ.ค.</span><span class="st-pin">📍 อยู่ตรงนี้</span></span>
+      <b class="fun">แชงกรีล่า <span class="zh">香格里拉</span></b><small>⛰️ 3,300 m · 🛏️ 1 คืน · โปตาลาน้อย กงล้อยักษ์</small><span class="st-wx" data-wxc="sgl" data-wxd="2026-12-06"></span></a></li>
+    <li class="leg" data-leg="2" style="--i:5"><span class="car">🚄</span><span class="leg-txt">รถไฟ ~1.5 ชม.</span><span class="leg-now">วันย้ายเมือง</span></li>
+    <li class="stop" data-stop="3" style="--c:var(--orange);--i:6"><span class="node" aria-hidden="true">🏮</span><a class="st" href="#d4">
+      <span class="st-top"><span class="st-date">D4 · 7 ธ.ค.</span><span class="st-pin">📍 อยู่ตรงนี้</span></span>
+      <b class="fun">ลี่เจียง <span class="zh">丽江</span></b><small>⛰️ 2,400 m · 🛏️ 2 คืน · เมืองเก่าโคมแดง</small><span class="st-wx" data-wxc="lj" data-wxd="2026-12-07"></span></a></li>
+    <li class="leg" data-leg="3" style="--i:7"><span class="car">🚡</span><span class="leg-txt">Didi ~40 นาที + กระเช้า · ไปกลับวันเดียว</span><span class="leg-now">กำลังขึ้นเขา!</span></li>
+    <li class="stop" data-stop="4" style="--c:var(--sky);--i:8"><span class="node" aria-hidden="true">🐉</span><a class="st" href="#d5">
+      <span class="st-top"><span class="st-date">D5 · 8 ธ.ค.</span><span class="st-pin">📍 อยู่ตรงนี้</span></span>
+      <b class="fun">เขาหิมะมังกรหยก <span class="zh">玉龙雪山</span></b><small>⛰️ 4,680 m · บอสใหญ่! เย็นกลับไปนอนลี่เจียง</small><span class="st-wx" data-wxc="yl" data-wxd="2026-12-08"></span></a></li>
+    <li class="leg" data-leg="4" style="--i:9"><span class="car">🚄</span><span class="leg-txt">ลี่เจียง → คุนหมิง ~3–3.5 ชม.</span><span class="leg-now">วันย้ายเมือง</span></li>
+    <li class="stop" data-stop="5" style="--c:var(--mint);--i:10"><span class="node" aria-hidden="true">🍄</span><a class="st" href="#d6">
+      <span class="st-top"><span class="st-date">D6 · 9 ธ.ค.</span><span class="st-pin">📍 อยู่ตรงนี้</span></span>
+      <b class="fun">คุนหมิง อีกรอบ <span class="zh">昆明</span></b><small>⛰️ 1,890 m · 🛏️ 1 คืน · ช้อปของฝาก หม้อไฟเห็ด</small><span class="st-wx" data-wxc="kmg" data-wxd="2026-12-09"></span></a></li>
+    <li class="leg" data-leg="5" style="--i:11"><span class="car">✈️</span><span class="leg-txt">บินกลับ 2 ชม. 35 นาที</span><span class="leg-now">กำลังบิน!</span></li>
+    <li class="stop" data-stop="6" style="--c:var(--pink);--i:12"><span class="node" aria-hidden="true">🏠</span><a class="st" href="#d7">
+      <span class="st-top"><span class="st-date">D7 · พฤ. 10 ธ.ค.</span><span class="st-pin">📍 อยู่ตรงนี้</span></span>
+      <b class="fun">กลับบ้าน 🇹🇭</b><small>✈️ MU741 13:20 · ถึงสุวรรณภูมิ 14:55</small></a></li>
+  </ol>
+</section>
+</div>
+</div><!-- /home -->
+
+
 
 <main class="wrap">
 
 <!-- ========== URGENT ========== -->
-<section id="urgent">
+<section class="page" id="urgent">
+  <a class="back" href="#more">‹ เพิ่มเติม</a>
   <h2 class="h2 fun">🚨 ภารกิจก่อนบิน <span class="tag">ทำเลย!</span></h2>
   <p class="lead">เหลือเวลาไม่ถึงอาทิตย์แล้ว เคลียร์ให้หมดก่อนบินนะ</p>
   <div class="card urgent tape">
@@ -337,7 +505,8 @@ footer .ver{font-size:12.5px;font-weight:600;margin-top:8px}
 </section>
 
 <!-- ========== ROUTE ========== -->
-<section id="route">
+<section class="page" id="route">
+  <a class="back" href="#more">‹ เพิ่มเติม</a>
   <h2 class="h2 fun">🎢 รถไฟเหาะความสูง</h2>
   <p class="lead">ความสูงขึ้นลงยังกับรถไฟเหาะ วันที่ 3 จะขึ้นทีเดียว 1,400 เมตร วันที่ 5 คือบอสใหญ่</p>
   <div class="card">
@@ -366,9 +535,10 @@ footer .ver{font-size:12.5px;font-weight:600;margin-top:8px}
 </section>
 
 <!-- ========== PLAN ========== -->
-<section id="plan">
+<section class="page" id="plan">
   <h2 class="h2 fun">🗓️ แผนรายวัน</h2>
   <p class="lead">เวลาในแผนเป็นเวลาประมาณ ปรับตามไฟลต์และตั๋วรถไฟที่จองได้จริง</p>
+  <div class="daytabs" id="daytabs"><a href="#d1">D1<small>4 ธ.ค.</small></a><a href="#d2">D2<small>5 ธ.ค.</small></a><a href="#d3">D3<small>6 ธ.ค.</small></a><a href="#d4">D4<small>7 ธ.ค.</small></a><a href="#d5">D5<small>8 ธ.ค.</small></a><a href="#d6">D6<small>9 ธ.ค.</small></a><a href="#d7">D7<small>10 ธ.ค.</small></a></div>
 
   <article class="card day" id="d1" data-date="2026-12-04" style="--c:var(--mint)">
     <div class="day-head">
@@ -511,11 +681,12 @@ footer .ver{font-size:12.5px;font-weight:600;margin-top:8px}
 </section>
 
 <!-- ========== TAXI ========== -->
-<section id="taxi">
+<section class="page" id="taxi">
   <h2 class="h2 fun">🚕 การ์ดโชว์คนขับ</h2>
   <p class="lead">ไม่ต้องพูดจีน แค่ยื่นจอให้คนขับดูแล้วบอกว่า “ซือฟู่ ไปที่นี่” ก็พอ</p>
   <p class="hint">👆 แตะการ์ดเพื่อขยายเต็มจอ (ถ้าเปิดในแอปที่รัน JavaScript ไม่ได้ ตัวหนังสือก็ใหญ่พอให้อ่านอยู่แล้ว)</p>
-  <div class="taxi-grid">
+  <div class="filters" id="taxi-f"><button type="button" data-f="all" class="on">ทั้งหมด</button><button type="button" data-f="kmg">🌸 คุนหมิง</button><button type="button" data-f="sgl">🛕 แชงกรีล่า</button><button type="button" data-f="lj">🏮 ลี่เจียง</button></div>
+  <div class="taxi-grid" id="taxi-grid" data-f="all">
     <button class="taxi" data-city="kmg" style="--c:var(--pink)"><span class="th"><span>✈️ สนามบินคุนหมิง</span><span>D1 · D7</span></span><span class="cn zh">昆明长水国际机场</span><span class="py">Kūnmíng Chángshuǐ Guójì Jīchǎng</span></button>
     <button class="taxi" data-city="kmg" style="--c:var(--sky)"><span class="th"><span>🚄 สถานีรถไฟคุนหมิง</span><span>ดูในตั๋ว!</span></span><span class="cn zh">昆明站</span><span class="py">Kūnmíng Zhàn</span></button>
     <button class="taxi" data-city="kmg" style="--c:var(--sky)"><span class="th"><span>🚄 สถานีคุนหมิงใต้</span><span>ดูในตั๋ว!</span></span><span class="cn zh">昆明南站</span><span class="py">Kūnmíng Nán Zhàn</span></button>
@@ -537,7 +708,7 @@ footer .ver{font-size:12.5px;font-weight:600;margin-top:8px}
 </section>
 
 <!-- ========== TALK ========== -->
-<section id="talk">
+<section class="page" id="talk">
   <h2 class="h2 fun">🗣️ ภาษาจีนเอาตัวรอด</h2>
   <p class="lead">คำอ่านเป็นภาษาไทยเพื่อให้อ่านง่าย พูดไม่ชัดก็ไม่เป็นไร ยื่นจอให้อีกฝ่ายอ่านเลยก็ได้</p>
   <div class="phr">
@@ -565,7 +736,8 @@ footer .ver{font-size:12.5px;font-weight:600;margin-top:8px}
 </section>
 
 <!-- ========== APPS ========== -->
-<section id="apps">
+<section class="page" id="apps">
+  <a class="back" href="#more">‹ เพิ่มเติม</a>
   <h2 class="h2 fun">📱 แอปที่ต้องมี</h2>
   <p class="lead">ที่จีนชีวิตอยู่ในมือถือ ไม่มีแอปพวกนี้เดินทางลำบากมาก</p>
   <div class="apps">
@@ -580,7 +752,8 @@ footer .ver{font-size:12.5px;font-weight:600;margin-top:8px}
 </section>
 
 <!-- ========== PACK ========== -->
-<section id="pack">
+<section class="page" id="pack">
+  <a class="back" href="#more">‹ เพิ่มเติม</a>
   <h2 class="h2 fun">🎒 ของต้องแพ็ก</h2>
   <p class="lead">ติ๊กไปเรื่อยๆ ถ้าเปิดในเบราว์เซอร์ ระบบจะจำไว้ให้ว่าติ๊กอะไรไปแล้ว</p>
   <div class="progress" id="prog" hidden><span id="pc">0/0</span><div class="rail"><div class="fill" id="pf"></div></div><span>🧳</span></div>
@@ -607,7 +780,8 @@ footer .ver{font-size:12.5px;font-weight:600;margin-top:8px}
 </section>
 
 <!-- ========== ALTITUDE ========== -->
-<section id="altitude">
+<section class="page" id="altitude">
+  <a class="back" href="#more">‹ เพิ่มเติม</a>
   <h2 class="h2 fun">🫁 คู่มือรอดจากแพ้ความสูง</h2>
   <p class="lead">ทริปนี้ขึ้นที่สูงเกิน 3,000 m ตั้งแต่วันที่ 3 อ่านหน้านี้ไว้ก่อนนะ</p>
   <div class="alt-grid">
@@ -619,7 +793,8 @@ footer .ver{font-size:12.5px;font-weight:600;margin-top:8px}
 </section>
 
 <!-- ========== MONEY ========== -->
-<section id="money">
+<section class="page" id="money">
+  <a class="back" href="#more">‹ เพิ่มเติม</a>
   <h2 class="h2 fun">💸 ค่าเข้าโดยประมาณ</h2>
   <p class="lead">ราคาเปลี่ยนบ่อย ดูคร่าวๆ ไว้วางแผนงบ ยึดราคาตอนจองจริงเป็นหลัก</p>
   <div class="card">
@@ -640,7 +815,8 @@ footer .ver{font-size:12.5px;font-weight:600;margin-top:8px}
 </section>
 
 <!-- ========== SOS ========== -->
-<section id="sos">
+<section class="page" id="sos">
+  <a class="back" href="#more">‹ เพิ่มเติม</a>
   <h2 class="h2 fun">🆘 ฉุกเฉิน</h2>
   <div class="sos">
     <a href="tel:110" style="--c:var(--sky)"><b class="fun">110</b><span>ตำรวจ</span></a>
@@ -655,7 +831,12 @@ footer .ver{font-size:12.5px;font-weight:600;margin-top:8px}
     <p class="note">ถ้าทำพาสปอร์ตหายต้องติดต่อที่นี่ ถ่ายรูปพาสปอร์ตเก็บไว้ในเครื่องด้วย</p>
   </div>
 
-  <h2 class="h2 fun" style="margin-top:26px">📌 ข้อมูลจองของเรา</h2>
+</section>
+
+<!-- ========== BOOKING ========== -->
+<section class="page" id="booking">
+  <a class="back" href="#more">‹ เพิ่มเติม</a>
+  <h2 class="h2 fun">📌 ข้อมูลจองของเรา</h2>
   <p class="lead">เวลาทั้งหมดเป็นเวลาท้องถิ่น (จีนเร็วกว่าไทย 1 ชม.) · ข้อมูลโรงแรมและรถไฟ ส่งมาได้เลย เดี๋ยวเติมให้พร้อมที่อยู่ภาษาจีนและการ์ดแท็กซี่</p>
   <div class="ticket" style="--c:var(--pink)">
     <div class="tk-top"><span>✈️ ขาไป · ศ. 4 ธ.ค.</span><span class="tk-no fun">MU6088</span></div>
@@ -681,14 +862,39 @@ footer .ver{font-size:12.5px;font-weight:600;margin-top:8px}
   <div class="todo-fill"><b>🚄 ตั๋วรถไฟ 3 ขบวน</b><p>รอใส่</p></div>
 </section>
 
+<!-- ========== MORE ========== -->
+<section class="page" id="more">
+  <h2 class="h2 fun">✨ เพิ่มเติม</h2>
+  <p class="lead">ของที่เหลือทั้งหมดอยู่ตรงนี้ แตะเลย</p>
+  <div class="tiles">
+    <a href="#urgent" style="--c:var(--sun);--i:0"><span>🚨</span>ภารกิจก่อนบิน</a>
+    <a href="#booking" style="--c:var(--pink);--i:1"><span>📌</span>ข้อมูลจองของเรา</a>
+    <a href="#route" style="--c:var(--sky);--i:2"><span>🎢</span>ความสูง + อากาศ</a>
+    <a href="#pack" style="--c:var(--lime);--i:3"><span>🎒</span>ของต้องแพ็ก</a>
+    <a href="#altitude" style="--c:#ffb3b3;--i:4"><span>🫁</span>แพ้ความสูง</a>
+    <a href="#apps" style="--c:var(--lav);--i:5"><span>📱</span>แอปที่ต้องมี</a>
+    <a href="#money" style="--c:var(--orange);--i:6"><span>💸</span>ค่าเข้า</a>
+    <a href="#sos" style="--c:var(--mint);--i:7"><span>🆘</span>ฉุกเฉิน + กงสุล</a>
+  </div>
+</section>
+
 </main>
 
 <footer>
   <div class="fun">see you at 4,680 m 🐉❄️</div>
   <div>เดินทางปลอดภัย กลับมาพร้อมรูปปังๆ นะ</div>
-  <div class="ver">อัปเดตล่าสุด <span id="ver"><!--ver-->28 พ.ย. 2026 11:13 น.<!--/ver--></span></div>
+  <div class="ver">อัปเดตล่าสุด <span id="ver"><!--ver-->28 พ.ย. 2026 11:37 น.<!--/ver--></span></div>
   <div class="ver" id="offline-ok" hidden>📴 เก็บไว้ในเครื่องแล้ว เปิดได้แม้ไม่มีเน็ต</div>
 </footer>
+
+<nav class="tabbar" aria-label="เมนูหลัก">
+  <a href="#home" class="on"><span>🗺️</span>แผนที่</a>
+  <a href="#plan"><span>🗓️</span>รายวัน</a>
+  <a href="#taxi"><span>🚕</span>แท็กซี่</a>
+  <a href="#talk"><span>🗣️</span>พูดจีน</a>
+  <a href="#more"><span>✨</span>เพิ่มเติม</a>
+</nav>
+<button class="toast" id="toast" type="button" hidden onclick="location.reload()">✨ มีเวอร์ชันใหม่ แตะเพื่อรีเฟรช</button>
 
 <div class="overlay" id="ov" role="dialog" aria-modal="true" aria-label="การ์ดแท็กซี่เต็มจอ">
   <div class="say zh">师傅，请带我去这里，谢谢！🙏</div>
@@ -697,6 +903,52 @@ footer .ver{font-size:12.5px;font-weight:600;margin-top:8px}
   <div class="x">แตะเพื่อปิด</div>
 </div>
 
+<script>
+// pages: show one section at a time (JS only). If anything here fails, fall back to the long single page.
+(function(){
+  try {
+    var $ = function(id){ return document.getElementById(id); };
+    var SUB = ['urgent','route','apps','pack','altitude','money','sos','booking'];
+    var now = new Date(), cn = new Date(now.getTime() + (now.getTimezoneOffset() + 480) * 60000);
+    var ymd = cn.getFullYear() + '-' + String(cn.getMonth()+1).padStart(2,'0') + '-' + String(cn.getDate()).padStart(2,'0');
+    var todayDay = document.querySelector('#plan .day[data-date="' + ymd + '"]');
+    var lastDay = todayDay ? todayDay.id : 'd1';
+    var YE = window.YE = {cityHint:null};
+    function selDay(id){
+      lastDay = id = id || lastDay;
+      document.querySelectorAll('#plan .day').forEach(function(d){ d.classList.toggle('sel', d.id === id); });
+      document.querySelectorAll('#daytabs a').forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + id); });
+    }
+    YE.setTaxiF = function(f){
+      f = f || 'all';
+      $('taxi-grid').setAttribute('data-f', f);
+      document.querySelectorAll('#taxi-f button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-f') === f); });
+    };
+    function go(){
+      var id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch(e){}
+      var el = id ? document.getElementById(id) : null, page = el && el.closest ? el.closest('.page') : null;
+      if (!page){ page = $('home'); el = page; }
+      document.querySelectorAll('.page').forEach(function(p){ p.classList.toggle('on', p === page); });
+      var tab = SUB.indexOf(page.id) > -1 ? 'more' : page.id;
+      document.querySelectorAll('.tabbar a').forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + tab); });
+      if (page.id === 'plan') selDay(el.classList.contains('day') ? el.id : null);
+      if (el === page || el.classList.contains('day')) window.scrollTo(0, 0); else el.scrollIntoView();
+    }
+    var days = document.querySelectorAll('#plan .day');
+    days.forEach(function(d, i){
+      var nav = document.createElement('div'); nav.className = 'daynav';
+      if (i > 0) nav.innerHTML += '<a href="#' + days[i-1].id + '">‹ วันก่อน</a>';
+      if (i < days.length - 1) nav.innerHTML += '<a class="nx" href="#' + days[i+1].id + '">วันถัดไป ›</a>';
+      d.querySelector('.day-body').appendChild(nav);
+    });
+    document.querySelectorAll('#taxi-f button').forEach(function(b){
+      b.addEventListener('click', function(){ YE.setTaxiF(b.getAttribute('data-f')); });
+    });
+    window.addEventListener('hashchange', go);
+    go();
+  } catch(e){ document.documentElement.classList.remove('js'); }
+})();
+</script>
 <script>
 (function(){
   // countdown + today highlight (Thailand/China times are close enough for day granularity: use China UTC+8)
@@ -711,9 +963,9 @@ footer .ver{font-size:12.5px;font-weight:600;margin-top:8px}
     big.textContent = d; t.innerHTML = '<b>วัน</b> ก่อนบิน! เตรียมเสื้อหนาวด่วน 🧥';
   } else if (today <= end){
     var n = Math.round((today - start)/86400000) + 1;
-    big.textContent = 'D' + n; t.textContent = 'กำลังเที่ยวอยู่! แตะเพื่อไปที่แผนของวันนี้ 👇';
+    big.textContent = 'D' + n; t.textContent = 'กำลังเที่ยวอยู่! แตะเพื่อดูแผนของวันนี้ →';
     var el = document.querySelector('.day[data-date="'+ymd+'"]');
-    if (el){ el.classList.add('is-today'); document.getElementById('countdown').addEventListener('click', function(){ el.scrollIntoView({behavior:'smooth'}); }); }
+    if (el){ el.classList.add('is-today'); document.getElementById('countdown').addEventListener('click', function(){ location.hash = '#' + el.id; }); }
   } else {
     big.textContent = '🥹'; t.textContent = 'จบทริปแล้ว คิดถึงยูนนานจัง';
   }
@@ -759,14 +1011,52 @@ footer .ver{font-size:12.5px;font-weight:600;margin-top:8px}
     if (!g){ try { g = JSON.parse(localStorage.getItem(GKEY) || 'null'); } catch(e){} }
     return (g && Date.now() - g.t < 6*3600000) ? g : null;
   }
+  // road map: which stop (or leg between stops) we are on right now, by China time
+  var taxiPicked = false;
+  var LEGS = [
+    {d:'2026-12-04', dep:'16:05', arr:'18:30'},   // MU6088 leaves 15:05 Thai time = 16:05 China
+    {d:'2026-12-06'}, {d:'2026-12-07'},            // train times not booked yet: whole day counts as moving
+    {d:'2026-12-08', dep:'06:00', arr:'07:30'},   // Lijiang -> snow mountain, back to Lijiang at night
+    {d:'2026-12-09'},
+    {d:'2026-12-10', dep:'13:20', arr:'15:55'}    // MU741 lands 14:55 Thai time = 15:55 China
+  ];
+  var STOPCITY = ['bkk','kmg','sgl','lj','yl','kmg','bkk'];
+  function mapState(){
+    var hm = two(cn.getHours()) + ':' + two(cn.getMinutes());
+    if (ymd < LEGS[0].d) return {stop:0};
+    for (var i = 0; i < LEGS.length; i++){
+      var L = LEGS[i];
+      if (L.d === ymd){
+        if (L.dep && hm < L.dep) return {stop:i};
+        if (L.arr && hm >= L.arr) return {stop:i + 1};
+        return {leg:i};
+      }
+      if (L.d > ymd) return {stop:i};
+    }
+    return {stop:LEGS.length};
+  }
+  function paintMap(gpsKey){
+    var s = mapState();
+    if (gpsKey){
+      var idx = gpsKey === 'bkk' ? (ymd <= '2026-12-04' ? 0 : 6) : gpsKey === 'kmg' ? (ymd <= '2026-12-05' ? 1 : 5) : STOPCITY.indexOf(gpsKey);
+      if (idx > -1) s = {stop:idx, gps:true};
+    }
+    var cur = s.stop != null ? s.stop : s.leg + 0.5;
+    document.querySelectorAll('.road .stop').forEach(function(el, i){ el.classList.toggle('now', i === s.stop); el.classList.toggle('done', i < cur); });
+    document.querySelectorAll('.road .leg').forEach(function(el, i){ el.classList.toggle('now', i === s.leg); el.classList.toggle('done', i + 0.5 < cur); });
+    var pin = '📍 อยู่ตรงนี้' + (s.gps ? ' (GPS)' : '');
+    if (s.stop === 0 && today < start) pin += ' · อีก ' + Math.round((start - today)/86400000) + ' วัน';
+    if (s.stop === 6 && !s.gps) pin = '🏠 ถึงบ้านแล้ว';
+    document.querySelectorAll('.road .st-pin').forEach(function(el){ el.textContent = pin; });
+  }
   function paint(){
-    var p = PLAN[ymd], label = 'ตอนนี้อยู่ที่', key, title, zh, msg, go = '#urgent', goTxt = 'ดูภารกิจก่อนบิน 👇', cities = [], src = 'อิงจากวันที่ในแผนเที่ยว';
+    var p = PLAN[ymd], label = 'ตอนนี้อยู่ที่', key, title, zh, msg, go = '#urgent', goTxt = 'ดูภารกิจก่อนบิน →', cities = [], src = 'อิงจากวันที่ในแผนเที่ยว';
     if (today < start){
       key = 'bkk'; msg = 'อีก ' + Math.round((start - today)/86400000) + ' วันบิน MU6088 ไปคุนหมิง เคลียร์ภารกิจก่อนบินให้ครบนะ';
     } else if (today > end){
       key = 'bkk'; msg = 'กลับถึงไทยแล้ว ทริปจบแล้ว คิดถึงยูนนานจัง 🥹'; go = '#plan'; goTxt = 'ดูแผนทริปย้อนหลัง';
     } else {
-      key = p.c; msg = p.msg; go = '#' + p.d; goTxt = 'ดูแผนวันนี้ 👇';
+      key = p.c; msg = p.msg; go = '#' + p.d; goTxt = 'ดูแผนวันนี้ →';
       cities = [p.from, p.c, p.also];
     }
     title = CITY[key].th; zh = CITY[key].zh;
@@ -805,15 +1095,19 @@ footer .ver{font-size:12.5px;font-weight:600;margin-top:8px}
     });
     $('here-taxi').hidden = !hit;
     $('here').hidden = false;
+    var uniq = [];
+    cities.forEach(function(k){ k = k === 'yl' ? 'lj' : k; if (k && k !== 'bkk' && uniq.indexOf(k) < 0) uniq.push(k); });
+    if (window.YE){
+      YE.cityHint = uniq.length === 1 ? uniq[0] : null;
+      if (!taxiPicked && YE.setTaxiF){ taxiPicked = true; YE.setTaxiF(YE.cityHint); }
+    }
+    paintMap(g && inside ? key : null);
   }
   if (today >= start && today <= end){
     var bar = document.querySelectorAll('.coaster .bar')[Math.round((today - start)/86400000)];
     if (bar) bar.classList.add('is-today');
   }
-  $('here-taxi').addEventListener('click', function(ev){
-    var first = document.querySelector('.taxi.is-here');
-    if (first){ ev.preventDefault(); first.scrollIntoView({behavior:'smooth', block:'center'}); }
-  });
+  $('here-taxi').addEventListener('click', function(){ if (window.YE && YE.setTaxiF) YE.setTaxiF(YE.cityHint); });
   var gbtn = $('here-gps');
   if ('geolocation' in navigator && window.isSecureContext && /^https?:$/.test(location.protocol)){
     gbtn.hidden = false;
@@ -869,6 +1163,10 @@ footer .ver{font-size:12.5px;font-weight:600;margin-top:8px}
   }
   function renderWx(){
     if (!WX || !WX.c) return;
+    document.querySelectorAll('.road .st-wx').forEach(function(el){
+      var d = dayOf(el.getAttribute('data-wxc'), el.getAttribute('data-wxd'));
+      el.textContent = d ? wxIcon(d.code)[0] + ' ' + range(d) + ' (พยากรณ์)' : '';
+    });
     document.querySelectorAll('.w[data-city]').forEach(function(card){
       var k = card.getAttribute('data-city'), t = card.querySelector('.t'), lo = 99, hi = -99, rows = [];
       if (!t.getAttribute('data-avg')) t.setAttribute('data-avg', t.textContent);
@@ -936,6 +1234,7 @@ footer .ver{font-size:12.5px;font-weight:600;margin-top:8px}
     var c = 0; boxes.forEach(function(b){ if (b.checked) c++; });
     document.getElementById('pc').textContent = c + '/' + boxes.length;
     document.getElementById('pf').style.width = (c/boxes.length*100) + '%';
+    document.getElementById('prog').classList.toggle('all', c === boxes.length);
   }
   boxes.forEach(function(b){
     if (saved[b.dataset.k]) b.checked = true;
@@ -969,6 +1268,22 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   }).then(function(r){
     if (r) document.getElementById('offline-ok').hidden = false;
   }).catch(function(){});
+  // new version check: compare the "อัปเดตล่าสุด" stamp of this page with the one online
+  var lastCheck = 0;
+  function checkNew(){
+    if (navigator.onLine === false || Date.now() - lastCheck < 5*60000) return;
+    lastCheck = Date.now();
+    var mine = document.getElementById('ver').textContent.trim();
+    fetch('./?fresh=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.text() : ''; }).then(function(html){
+      var m = /<!--ver-->([\s\S]*?)<!--\/ver-->/.exec(html);
+      if (m && m[1].trim() && m[1].trim() !== mine){
+        document.getElementById('toast').hidden = false;
+        navigator.serviceWorker.getRegistration().then(function(reg){ if (reg) reg.update(); }).catch(function(){});
+      }
+    }).catch(function(){});
+  }
+  setTimeout(checkNew, 4000);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) checkNew(); });
 }
 </script>
 </body>

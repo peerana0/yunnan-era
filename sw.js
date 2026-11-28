@@ -1,5 +1,5 @@
 // Yunnan Era offline cache. VERSION is rewritten by /Users/roin/Trip/sync.py on every update.
-const VERSION = '1957809a148c';
+const VERSION = 'a23b4e5f05f3';
 const CACHE = 'yunnan-era-' + VERSION;
 const FILES = ['./', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
@@ -20,10 +20,11 @@ self.addEventListener('activate', (e) => {
 });
 
 // Page: try the network for at most 3 s (to pick up updates), otherwise use the saved copy.
-// Everything else: saved copy first.
+// Everything else: saved copy first. "?fresh=" requests (the page's new-version check) always go to the network.
 self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== self.location.origin || url.searchParams.has('fresh')) return;
   if (req.mode === 'navigate') {
     e.respondWith(pageFromNetworkOrCache(e));
     return;
